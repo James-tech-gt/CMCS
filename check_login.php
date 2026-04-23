@@ -77,3 +77,11 @@ if($result->num_rows == 1) {
     exit();
 }
 ?>
+
+// Gets login details
+Checks if user exists
+Verifies password
+Limits login attempts (security)
+Logs user in using session
+Optionally remembers user with cookies
+Redirects based on role

@@ -19,3 +19,8 @@ session_destroy();
 header("Location: login.php");
 exit();
 ?>
+
+// Remove remember-me token from database
+Delete cookies from browser
+Destroy session (log user out)
+Redirect to login page

@@ -50,3 +50,13 @@ if($del_member->execute() && $del_user->execute()){
     exit;
 }
 ?>
+
+//Checks if user is admin
+Ensures request is safe (POST)
+Validates member ID
+Gets member info
+Deletes member from:
+members table
+users table
+Shows success or error message
+Redirects back

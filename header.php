@@ -35,7 +35,7 @@ if(isset($_SESSION['user_id'])){
         WHERE a.created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)
         AND a.created_at > FROM_UNIXTIME(" . (isset($_SESSION['ann_last_viewed']) ? $_SESSION['ann_last_viewed'] : "0") . ")
         ORDER BY a.created_at DESC
-        LIMIT 2
+        LIMIT 2 
     ");
 
     $current_page = basename($_SERVER['PHP_SELF']);

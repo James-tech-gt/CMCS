@@ -37,3 +37,8 @@ if(isset($_GET['member_id'])) {
     echo "Attendance Recorded!";
 }
 ?>
+// Get member ID
+Get latest service
+Check if already marked
+If not → mark present
+Show succes
