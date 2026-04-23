@@ -77,12 +77,15 @@ include 'header.php';
 <!-- Page Title -->
 <div class="row mb-4">
     <div class="col-12">
-        <div class="p-4 bg-light rounded shadow-sm d-flex justify-content-between align-items-center">
+        <div class="p-4 rounded shadow-sm d-flex justify-content-between align-items-center"
+             style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C;">
             <div>
-                <h1 class="display-5 text-primary mb-0">Attendance</h1>
-                <p class="lead mb-0">Mark attendance for a service.</p>
+                <h1 class="display-5 mb-0" style="color:#ffffff;">Attendance</h1>
+                <p class="lead mb-0" style="color:rgba(255,255,255,0.82);">Mark attendance for a service.</p>
             </div>
-            <a href="attendance_report.php" class="btn btn-outline-primary">View Report</a>
+            <a href="attendance_report.php" class="btn btn-warning" style="font-weight:600;color:#1B2A4A;">
+                <i class="fa-solid fa-chart-column me-1"></i>View Report
+            </a>
         </div>
     </div>
 </div>
