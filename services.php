@@ -71,7 +71,7 @@ include 'header.php';
     <div class="col-12">
         <div class="p-4 bg-light rounded shadow-sm d-flex justify-content-between align-items-center">
             <div>
-                <h1 class="display-5 mb-0">⛪ Services</h1>
+                <h1 class="display-5 mb-0"><i class="fa-solid fa-church me-2"></i>Services</h1>
                 <p class="lead mb-0">Manage church services and schedules.</p>
             </div>
         </div>
@@ -81,14 +81,14 @@ include 'header.php';
 <!-- Flash -->
 <?php if(isset($_SESSION['flash'])): ?>
 <div class="alert alert-success alert-dismissible mb-4">
-    ✅ <?php echo htmlspecialchars($_SESSION['flash']); unset($_SESSION['flash']); ?>
+    <i class="fa-solid fa-circle-check me-1"></i><?php echo htmlspecialchars($_SESSION['flash']); unset($_SESSION['flash']); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
 
 <?php if($error): ?>
 <div class="alert alert-danger mb-4">
-    ❌ <?php echo htmlspecialchars($error); ?>
+    <i class="fa-solid fa-circle-xmark me-1"></i><?php echo htmlspecialchars($error); ?>
 </div>
 <?php endif; ?>
 
@@ -96,31 +96,31 @@ include 'header.php';
 <div class="row g-3 mb-4">
     <div class="col-md-3">
         <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
-            <div class="fs-2" style="color:#ffffff;">⛪</div>
+            <div class="fs-2" style="color:#ffffff;"><i class="fa-solid fa-church"></i></div>
             <h6 style="color:#C9A84C !important;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Total Services</h6>
             <h3 style="color:#ffffff !important;font-weight:700;margin-bottom:0;"><?php echo $total_services; ?></h3>
             <small style="color:rgba(255,255,255,0.65);">recorded services</small>
         </div>
     </div>
     <div class="col-md-3">
-        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#2E7D5E,#1F5C44);">
-            <div class="fs-2" style="color:#ffffff;">🌅</div>
-            <h6 style="color:#ffffff !important;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Sunday Services</h6>
+        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
+            <div class="fs-2" style="color:#ffffff;"><i class="fa-solid fa-sun"></i></div>
+            <h6 style="color:#C9A84C !important;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Sunday Services</h6>
             <h3 style="color:#ffffff !important;font-weight:700;margin-bottom:0;"><?php echo $total_sunday; ?></h3>
             <small style="color:rgba(255,255,255,0.65);">this month</small>
         </div>
     </div>
     <div class="col-md-3">
-        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#C9A84C,#B8962E);">
-            <div class="fs-2" style="color:#1B2A4A;">📖</div>
-            <h6 style="color:#1B2A4A !important;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Midweek Services</h6>
-            <h3 style="color:#1B2A4A !important;font-weight:700;margin-bottom:0;"><?php echo $total_midweek; ?></h3>
-            <small style="color:rgba(27,42,74,0.7);">weekly meetings</small>
+        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
+            <div class="fs-2" style="color:#ffffff;"><i class="fa-solid fa-book-bible"></i></div>
+            <h6 style="color:#C9A84C !important;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Midweek Services</h6>
+            <h3 style="color:#ffffff !important;font-weight:700;margin-bottom:0;"><?php echo $total_midweek; ?></h3>
+            <small style="color:rgba(255,255,255,0.65);">weekly meetings</small>
         </div>
     </div>
     <div class="col-md-3">
         <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
-            <div class="fs-2" style="color:#ffffff;">✨</div>
+            <div class="fs-2" style="color:#ffffff;"><i class="fa-solid fa-sparkles"></i></div>
             <h6 style="color:#C9A84C !important;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Special Services</h6>
             <h3 style="color:#ffffff !important;font-weight:700;margin-bottom:0;"><?php echo $total_special; ?></h3>
             <small style="color:rgba(255,255,255,0.65);">special events</small>
@@ -148,9 +148,9 @@ include 'header.php';
                     <div class="mb-3">
                         <label class="form-label">Service Type <span style="color:#C0392B;">*</span></label>
                         <select name="service_type" class="form-select" required>
-                            <option value="Sunday">🌅 Sunday</option>
-                            <option value="Midweek">📖 Midweek</option>
-                            <option value="Special">✨ Special</option>
+                            <option value="Sunday">Sunday</option>
+                            <option value="Midweek">Midweek</option>
+                            <option value="Special">Special</option>
                         </select>
                     </div>
                     <div class="mb-3">
@@ -173,7 +173,7 @@ include 'header.php';
                     </div>
                     <button type="submit" name="add_service"
                             class="btn btn-warning w-100" style="font-weight:600;">
-                        ➕ Add Service
+                        <i class="fa-solid fa-plus me-1"></i>Add Service
                     </button>
                 </form>
             </div>
@@ -191,10 +191,10 @@ include 'header.php';
                 </h6>
                 <div class="mb-3">
                     <input type="text" id="serviceSearch" class="form-control"
-                           placeholder="🔎 Search by name, type, location...">
+                           placeholder="Search by name, type, location...">
                 </div>
                 <div id="notFoundMsg" class="alert alert-warning" style="display:none;">
-                    😕 No services found matching your search.
+                    <i class="fa-solid fa-circle-exclamation me-1"></i>No services found matching your search.
                 </div>
                 <div class="table-responsive">
                     <table class="table table-striped table-bordered table-hover" id="serviceTable">
@@ -224,11 +224,11 @@ include 'header.php';
                                         <?php
                                         $type = $s['service_type'];
                                         if($type == 'Sunday')
-                                            echo '<span class="badge" style="background:#2E7D5E;color:#fff;">🌅 Sunday</span>';
+                                            echo '<span class="badge" style="background:#2E7D5E;color:#fff;"><i class="fa-solid fa-sun me-1"></i>Sunday</span>';
                                         elseif($type == 'Midweek')
-                                            echo '<span class="badge" style="background:#C9A84C;color:#1B2A4A;">📖 Midweek</span>';
+                                            echo '<span class="badge" style="background:#C9A84C;color:#1B2A4A;"><i class="fa-solid fa-book-bible me-1"></i>Midweek</span>';
                                         else
-                                            echo '<span class="badge" style="background:#1B2A4A;color:#C9A84C;">✨ Special</span>';
+                                            echo '<span class="badge" style="background:#1B2A4A;color:#C9A84C;"><i class="fa-solid fa-sparkles me-1"></i>Special</span>';
                                         ?>
                                     </td>
                                     <td><?php echo date('M d, Y', strtotime($s['service_date'])); ?></td>
@@ -246,7 +246,7 @@ include 'header.php';
                                                    value="<?php echo $s['id']; ?>">
                                             <button type="submit" name="delete_service"
                                                     class="btn btn-danger btn-sm">
-                                                🗑 Delete
+                                                <i class="fa-solid fa-trash me-1"></i>Delete
                                             </button>
                                         </form>
                                     </td>

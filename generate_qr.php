@@ -116,7 +116,7 @@ include 'header.php';
 <!-- Flash Message -->
 <?php if (isset($_SESSION['flash'])): ?>
 <div class="alert alert-success alert-dismissible">
-    ✅ <?php echo $_SESSION['flash']; unset($_SESSION['flash']); ?>
+    <i class="fa-solid fa-circle-check me-1"></i><?php echo $_SESSION['flash']; unset($_SESSION['flash']); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
@@ -124,7 +124,7 @@ include 'header.php';
 <!-- Error -->
 <?php if ($error): ?>
 <div class="alert alert-danger alert-dismissible">
-    ❌ <?php echo htmlspecialchars($error); ?>
+    <i class="fa-solid fa-circle-xmark me-1"></i><?php echo htmlspecialchars($error); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
@@ -133,7 +133,7 @@ include 'header.php';
 <?php if ($qr_generated && $qr_data): ?>
 <div class="card shadow-sm border-0 mb-4" style="border-left: 4px solid #198754 !important;">
     <div class="card-body p-4">
-        <h4 class="text-success mb-4">✅ QR Code Generated!</h4>
+        <h4 class="text-success mb-4"><i class="fa-solid fa-circle-check me-1"></i>QR Code Generated!</h4>
         <div class="row g-4 align-items-start">
 
             <!-- QR Image -->
@@ -198,7 +198,7 @@ include 'header.php';
                     </p>
                 </div>
                 <div class="alert alert-info p-2 mt-3 mb-0" style="font-size:12px;">
-                    📱 Members go to <strong>yoursite.com/scan.php</strong><br>
+                    <i class="fa-solid fa-mobile-screen-button me-1"></i>Members go to <strong>yoursite.com/scan.php</strong><br>
                     Scan QR code OR enter the token above.
                 </div>
             </div>
@@ -251,7 +251,7 @@ include 'header.php';
                     </div>
 
                     <button type="submit" name="generate"
-                            class="btn btn-primary w-100">🔲 Generate QR Code</button>
+                            class="btn btn-primary w-100"><i class="fa-solid fa-qrcode me-1"></i>Generate QR Code</button>
                 </form>
             </div>
         </div>
@@ -310,7 +310,7 @@ include 'header.php';
                                     <a href="generate_qr.php?delete=<?php echo $aq['id']; ?>"
                                        class="btn btn-danger btn-sm"
                                        onclick="return confirm('Delete this QR code? Members will no longer be able to scan it.');">
-                                       🗑️ Delete
+                                       <i class="fa-solid fa-trash me-1"></i>Delete
                                     </a>
                                 </td>
                             </tr>
@@ -320,7 +320,7 @@ include 'header.php';
                 </div>
                 <?php else: ?>
                 <div class="text-center py-4">
-                    <div style="font-size:40px; opacity:0.3;">🔲</div>
+                    <div style="font-size:40px; opacity:0.3;"><i class="fa-solid fa-qrcode"></i></div>
                     <p class="text-muted mt-2">No active QR codes right now.</p>
                 </div>
                 <?php endif; ?>

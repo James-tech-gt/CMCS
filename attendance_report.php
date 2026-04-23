@@ -83,10 +83,10 @@ include 'header.php';
                     <p class="lead mb-0">View attendance records per service.</p>
                 </div>
                 <div class="export-button-group">
-                    <a href="pdf_export.php?action=attendance" class="btn btn-export" target="_blank">
-                        <span class="btn-export-icon">📊</span> Export PDF
+                    <a href="pdf_export.php?action=attendance<?php echo $selected_service_id > 0 ? '&service_id=' . $selected_service_id : ''; ?>" class="btn btn-export" target="_blank">
+                        <span class="btn-export-icon"><i class="fa-solid fa-file-pdf"></i></span> Export PDF
                     </a>
-                    <a href="attendance.php" class="btn btn-outline-warning">← Mark Attendance</a>
+                    <a href="attendance.php" class="btn btn-outline-warning"><i class="fa-solid fa-arrow-left me-1"></i>Mark Attendance</a>
                 </div>
             </div>
         </div>
@@ -98,7 +98,7 @@ include 'header.php';
     <div class="col-md-4">
         <div class="card border-0 text-center p-3"
              style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;">⛪</div>
+            <div style="font-size:2rem;color:#ffffff;"><i class="fa-solid fa-church"></i></div>
             <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">Services Recorded</h6>
             <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:28px;margin:0;"><?php echo $total_services_recorded; ?></h3>
         </div>
@@ -106,7 +106,7 @@ include 'header.php';
     <div class="col-md-4">
         <div class="card border-0 text-center p-3"
              style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;">✅</div>
+            <div style="font-size:2rem;color:#ffffff;"><i class="fa-solid fa-circle-check"></i></div>
             <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">Best Attended</h6>
             <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:28px;margin:0;"><?php echo $best_attended ? $best_attended['count'] : 0; ?></h3>
             <small style="color:rgba(255,255,255,0.65);"><?php echo $best_attended ? htmlspecialchars($best_attended['service_name']) : '—'; ?></small>
@@ -115,7 +115,7 @@ include 'header.php';
     <div class="col-md-4">
         <div class="card border-0 text-center p-3"
              style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;">👥</div>
+            <div style="font-size:2rem;color:#ffffff;"><i class="fa-solid fa-users"></i></div>
             <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">Total Members</h6>
             <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:28px;margin:0;"><?php echo $total_members; ?></h3>
         </div>
@@ -154,7 +154,7 @@ include 'header.php';
     <div class="col-md-4">
         <div class="card border-0 text-center p-3"
              style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;">✅</div>
+            <div style="font-size:2rem;color:#ffffff;"><i class="fa-solid fa-circle-check"></i></div>
             <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">Present</h6>
             <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:28px;margin:0;"><?php echo $present_count; ?></h3>
         </div>
@@ -162,7 +162,7 @@ include 'header.php';
     <div class="col-md-4">
         <div class="card border-0 text-center p-3"
              style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;">❌</div>
+            <div style="font-size:2rem;color:#ffffff;"><i class="fa-solid fa-circle-xmark"></i></div>
             <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">Absent</h6>
             <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:28px;margin:0;"><?php echo $absent_count; ?></h3>
         </div>
@@ -170,7 +170,7 @@ include 'header.php';
     <div class="col-md-4">
         <div class="card border-0 text-center p-3"
              style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;">📊</div>
+            <div style="font-size:2rem;color:#ffffff;"><i class="fa-solid fa-chart-column"></i></div>
             <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">Attendance Rate</h6>
             <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:28px;margin:0;"><?php echo $rate; ?>%</h3>
         </div>
@@ -217,13 +217,13 @@ include 'header.php';
         <div class="card shadow-sm border-0" style="border-radius:14px;">
             <div class="card-body p-4">
                 <h5 class="mb-3" style="color:#2E7D5E;">
-                    ✅ Present Members
+                    <i class="fa-solid fa-circle-check me-1"></i>Present Members
                     <span class="badge ms-2"
                           style="background:#2E7D5E;color:#fff;"><?php echo $present_count; ?></span>
                 </h5>
                 <div class="mb-3">
                     <input type="text" id="presentSearch" class="form-control"
-                           placeholder="🔎 Search...">
+                           placeholder="Search...">
                 </div>
                 <?php if(!empty($present_members)): ?>
                 <div class="table-responsive">
@@ -248,7 +248,7 @@ include 'header.php';
                 </div>
                 <?php else: ?>
                 <div class="text-center py-3">
-                    <div style="font-size:32px; opacity:0.3;">✅</div>
+                    <div style="font-size:32px; opacity:0.3;"><i class="fa-solid fa-circle-check"></i></div>
                     <p class="text-muted mt-2" style="font-size:13px;">No members marked present yet.</p>
                 </div>
                 <?php endif; ?>
@@ -260,13 +260,13 @@ include 'header.php';
         <div class="card shadow-sm border-0" style="border-radius:14px;">
             <div class="card-body p-4">
                 <h5 class="mb-3" style="color:#C0392B;">
-                    ❌ Absent Members
+                    <i class="fa-solid fa-circle-xmark me-1"></i>Absent Members
                     <span class="badge ms-2"
                           style="background:#C0392B;color:#fff;"><?php echo $absent_count; ?></span>
                 </h5>
                 <div class="mb-3">
                     <input type="text" id="absentSearch" class="form-control"
-                           placeholder="🔎 Search...">
+                           placeholder="Search...">
                 </div>
                 <?php if(!empty($absent_members)): ?>
                 <div class="table-responsive">
@@ -291,7 +291,7 @@ include 'header.php';
                 </div>
                 <?php else: ?>
                 <div class="text-center py-3">
-                    <div style="font-size:32px;">🎉</div>
+                    <div style="font-size:32px;"><i class="fa-solid fa-party-horn"></i></div>
                     <p class="text-success mt-2" style="font-size:13px;">All members are present!</p>
                 </div>
                 <?php endif; ?>

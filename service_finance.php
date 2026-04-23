@@ -130,14 +130,14 @@ include 'header.php';
 <!-- Flash -->
 <?php if(isset($_SESSION['flash'])): ?>
 <div class="alert alert-success alert-dismissible mb-4">
-    ✅ <?php echo htmlspecialchars($_SESSION['flash']); unset($_SESSION['flash']); ?>
+    <i class="fa-solid fa-circle-check me-1"></i><?php echo htmlspecialchars($_SESSION['flash']); unset($_SESSION['flash']); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
 
 <?php if($error): ?>
 <div class="alert alert-danger alert-dismissible mb-4">
-    ❌ <?php echo htmlspecialchars($error); ?>
+    <i class="fa-solid fa-circle-xmark me-1"></i><?php echo htmlspecialchars($error); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
@@ -148,7 +148,7 @@ include 'header.php';
     <div class="col-md-3">
         <div class="card shadow-sm border-0 text-center p-3"
              style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
-            <div class="fs-2" style="color:#fff;">💰</div>
+            <div class="fs-2" style="color:#fff;"><i class="fa-solid fa-sack-dollar"></i></div>
             <h6 style="color:#fff !important;font-weight:600;margin-bottom:4px;">
                 Grand Total
             </h6>
@@ -161,7 +161,7 @@ include 'header.php';
     <div class="col-md-3">
         <div class="card shadow-sm border-0 text-center p-3"
              style="border-radius:14px;background:linear-gradient(135deg,#C9A84C,#B8962E);">
-            <div class="fs-2" style="color:#fff;">🏦</div>
+            <div class="fs-2" style="color:#fff;"><i class="fa-solid fa-building-columns"></i></div>
             <h6 style="color:#fff !important;font-weight:600;margin-bottom:4px;">
                 Total Tithe
             </h6>
@@ -174,7 +174,7 @@ include 'header.php';
     <div class="col-md-3">
         <div class="card shadow-sm border-0 text-center p-3"
              style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
-            <div class="fs-2" style="color:#fff;">🎁</div>
+            <div class="fs-2" style="color:#fff;"><i class="fa-solid fa-gift"></i></div>
             <h6 style="color:#fff !important;font-weight:600;margin-bottom:4px;">
                 Total Offering
             </h6>
@@ -187,7 +187,7 @@ include 'header.php';
     <div class="col-md-3">
         <div class="card shadow-sm border-0 text-center p-3"
              style="border-radius:14px;background:linear-gradient(135deg,#C9A84C,#B8962E);">
-            <div class="fs-2" style="color:#fff;">✨</div>
+            <div class="fs-2" style="color:#fff;"><i class="fa-solid fa-star"></i></div>
             <h6 style="color:#fff !important;font-weight:600;margin-bottom:4px;">
                 Total Special Seed
             </h6>
@@ -340,7 +340,7 @@ include 'header.php';
                 <div class="text-end mt-2">
                     <a href="service_finance_report.php"
                        class="btn btn-outline-warning btn-sm">
-                        View Full Report →
+                        View Full Report <i class="fa-solid fa-arrow-right ms-1"></i>
                     </a>
                 </div>
 

@@ -1,61 +1,55 @@
 <?php
 /**
- * PDF Export Utility
- * Generates PDF files from HTML content using TCPDF library
+ * Report export utility.
+ *
+ * Note:
+ * This project currently does not ship with a full PDF engine. The previous
+ * implementation sent HTML content with a PDF content type, which caused the
+ * downloaded file to be corrupt. We now render a print-friendly HTML page that
+ * opens in a new tab and can be saved as PDF from the browser print dialog.
  */
 
 require_once('db.php');
 
 class PDFExporter {
-    private $pdf;
-    
-    public function __construct() {
-        // Import TCPDF library
-        require_once(dirname(__FILE__) . '/phpqrcode/bindings/tcpdf/qrcode.php');
-    }
-    
     /**
-     * Export Members List to PDF
+     * Export Members List
      */
     public static function exportMembers() {
-        header('Content-Type: application/pdf');
-        header('Content-Disposition: attachment; filename="members_' . date('Y-m-d') . '.pdf"');
-        
         $html = self::generateMembersHTML();
-        self::generatePDF('Members List', $html);
+        self::renderPrintableDocument('Members List', $html);
     }
     
     /**
-     * Export Attendance Report to PDF
+     * Export Attendance Report
      */
     public static function exportAttendanceReport($service_id = null, $month = null, $year = null) {
-        header('Content-Type: application/pdf');
-        header('Content-Disposition: attachment; filename="attendance_report_' . date('Y-m-d') . '.pdf"');
-        
         $html = self::generateAttendanceHTML($service_id, $month, $year);
-        self::generatePDF('Attendance Report', $html);
+        self::renderPrintableDocument('Attendance Report', $html);
     }
     
     /**
-     * Export Fundraising Report to PDF
+     * Export Fundraising Report
      */
     public static function exportFundraisingReport($project = null) {
-        header('Content-Type: application/pdf');
-        header('Content-Disposition: attachment; filename="fundraising_report_' . date('Y-m-d') . '.pdf"');
-        
         $html = self::generateFundraisingHTML($project);
-        self::generatePDF('Fundraising Report', $html);
+        self::renderPrintableDocument('Fundraising Report', $html);
     }
     
     /**
-     * Export Tithe Report to PDF
+     * Export Tithe Report
      */
     public static function exportTitheReport($month = null, $year = null) {
-        header('Content-Type: application/pdf');
-        header('Content-Disposition: attachment; filename="tithe_report_' . date('Y-m-d') . '.pdf"');
-        
         $html = self::generateTitheHTML($month, $year);
-        self::generatePDF('Tithe Report', $html);
+        self::renderPrintableDocument('Tithe Report', $html);
+    }
+
+    /**
+     * Export Finance Report
+     */
+    public static function exportFinanceReport($year = null) {
+        $html = self::generateFinanceHTML($year);
+        self::renderPrintableDocument('Finance Report', $html);
     }
     
     /**
@@ -64,7 +58,7 @@ class PDFExporter {
     private static function generateMembersHTML() {
         global $conn;
         
-        $query = "SELECT id, full_name, email, phone, department, date_joined, status FROM members ORDER BY full_name";
+        $query = "SELECT id, full_name, email, phone, department, date_joined FROM members ORDER BY full_name";
         $result = $conn->query($query);
         
         $html = '
@@ -78,7 +72,7 @@ class PDFExporter {
             .footer { margin-top: 20px; font-size: 10px; color: #666; border-top: 1px solid #ddd; padding-top: 10px; }
         </style>
         
-        <h1>📋 Members List Report</h1>
+        <h1><i class="fa-solid fa-users me-1"></i>Members List Report</h1>
         <p>Generated on: ' . date('F d, Y \a\t g:i A') . '</p>
         
         <table>
@@ -89,7 +83,6 @@ class PDFExporter {
                     <th>Phone</th>
                     <th>Department</th>
                     <th>Date Joined</th>
-                    <th>Status</th>
                 </tr>
             </thead>
             <tbody>
@@ -102,8 +95,7 @@ class PDFExporter {
                     <td>' . htmlspecialchars($row['email']) . '</td>
                     <td>' . htmlspecialchars($row['phone']) . '</td>
                     <td>' . htmlspecialchars($row['department']) . '</td>
-                    <td>' . date('M d, Y', strtotime($row['date_joined'])) . '</td>
-                    <td>' . htmlspecialchars($row['status']) . '</td>
+                    <td>' . (!empty($row['date_joined']) ? date('M d, Y', strtotime($row['date_joined'])) : '-') . '</td>
                 </tr>
             ';
         }
@@ -130,20 +122,20 @@ class PDFExporter {
         $where = "1=1";
         if($service_id) $where .= " AND s.id = " . intval($service_id);
         if($month && $year) {
-            $where .= " AND MONTH(a.attendance_date) = " . intval($month) . " AND YEAR(a.attendance_date) = " . intval($year);
+            $where .= " AND MONTH(s.service_date) = " . intval($month) . " AND YEAR(s.service_date) = " . intval($year);
         }
         
         $query = "
             SELECT 
                 s.service_name, 
                 m.full_name, 
-                a.attendance_date, 
+                s.service_date,
                 a.status
             FROM attendance a
             JOIN members m ON a.member_id = m.id
             JOIN services s ON a.service_id = s.id
             WHERE $where
-            ORDER BY a.attendance_date DESC, s.service_name, m.full_name
+            ORDER BY s.service_date DESC, s.service_name, m.full_name
         ";
         
         $result = $conn->query($query);
@@ -161,7 +153,7 @@ class PDFExporter {
             .footer { margin-top: 20px; font-size: 10px; color: #666; border-top: 1px solid #ddd; padding-top: 10px; }
         </style>
         
-        <h1>📊 Attendance Report</h1>
+        <h1><i class="fa-solid fa-chart-column me-1"></i>Attendance Report</h1>
         <p>Generated on: ' . date('F d, Y \a\t g:i A') . '</p>
         
         <table>
@@ -187,7 +179,7 @@ class PDFExporter {
                 <tr>
                     <td>' . htmlspecialchars($row['service_name']) . '</td>
                     <td>' . htmlspecialchars($row['full_name']) . '</td>
-                    <td>' . date('M d, Y', strtotime($row['attendance_date'])) . '</td>
+                    <td>' . date('M d, Y', strtotime($row['service_date'])) . '</td>
                     <td><span class="' . $status_class . '">' . ucfirst($row['status']) . '</span></td>
                 </tr>
             ';
@@ -211,24 +203,38 @@ class PDFExporter {
      */
     private static function generateFundraisingHTML($project = null) {
         global $conn;
-        
-        $where = "1=1";
-        if($project) $where .= " AND f.project_name LIKE '%" . $conn->real_escape_string($project) . "%'";
-        
-        $query = "
-            SELECT 
-                f.project_name, 
-                COALESCE(m.full_name, 'Anonymous Collection') as contributor,
-                f.amount, 
-                f.contribution_date,
-                f.is_anonymous
-            FROM fundraising_contributions f
-            LEFT JOIN members m ON f.member_id = m.id
-            WHERE $where
-            ORDER BY f.contribution_date DESC
-        ";
-        
-        $result = $conn->query($query);
+
+        if($project) {
+            $stmt = $conn->prepare("
+                SELECT
+                    f.project_name,
+                    COALESCE(m.full_name, 'Anonymous Collection') as contributor,
+                    f.amount,
+                    f.contribution_date,
+                    f.is_anonymous
+                FROM fundraising_contributions f
+                LEFT JOIN members m ON f.member_id = m.id
+                WHERE f.project_name = ?
+                ORDER BY f.contribution_date DESC
+            ");
+            $stmt->bind_param("s", $project);
+            $stmt->execute();
+            $result = $stmt->get_result();
+        } else {
+            $query = "
+                SELECT 
+                    f.project_name, 
+                    COALESCE(m.full_name, 'Anonymous Collection') as contributor,
+                    f.amount, 
+                    f.contribution_date,
+                    f.is_anonymous
+                FROM fundraising_contributions f
+                LEFT JOIN members m ON f.member_id = m.id
+                ORDER BY f.contribution_date DESC
+            ";
+
+            $result = $conn->query($query);
+        }
         
         $total_amount = 0;
         
@@ -245,7 +251,8 @@ class PDFExporter {
             .footer { margin-top: 20px; font-size: 10px; color: #666; border-top: 1px solid #ddd; padding-top: 10px; }
         </style>
         
-        <h1>💰 Fundraising Report</h1>
+        <h1><i class="fa-solid fa-sack-dollar me-1"></i>Fundraising Report</h1>
+        ' . ($project ? '<p>Project: ' . htmlspecialchars($project) . '</p>' : '') . '
         <p>Generated on: ' . date('F d, Y \a\t g:i A') . '</p>
         
         <table>
@@ -266,7 +273,7 @@ class PDFExporter {
                 <tr>
                     <td>' . htmlspecialchars($row['project_name']) . '</td>
                     <td>' . htmlspecialchars($row['contributor']) . '</td>
-                    <td class="amount">₦' . number_format($row['amount'], 2) . '</td>
+                    <td class="amount">GHS ' . number_format($row['amount'], 2) . '</td>
                     <td>' . date('M d, Y', strtotime($row['contribution_date'])) . '</td>
                 </tr>
             ';
@@ -275,7 +282,7 @@ class PDFExporter {
         $html .= '
                 <tr class="total-row">
                     <td colspan="2">TOTAL</td>
-                    <td class="amount" style="color: #C9A84C;">₦' . number_format($total_amount, 2) . '</td>
+                    <td class="amount" style="color: #C9A84C;">GHS ' . number_format($total_amount, 2) . '</td>
                     <td></td>
                 </tr>
             </tbody>
@@ -295,25 +302,46 @@ class PDFExporter {
      */
     private static function generateTitheHTML($month = null, $year = null) {
         global $conn;
-        
-        $where = "1=1";
-        if($month && $year) {
-            $where .= " AND MONTH(t.tithe_date) = " . intval($month) . " AND YEAR(t.tithe_date) = " . intval($year);
+
+        $filter_month = '';
+        if(is_string($month) && preg_match('/^\d{4}-\d{2}$/', $month)) {
+            $filter_month = $month;
+        } elseif($month && $year) {
+            $filter_month = sprintf('%04d-%02d', intval($year), intval($month));
         }
-        
-        $query = "
-            SELECT 
-                m.full_name, 
-                t.amount, 
-                t.tithe_date,
-                t.payment_method
-            FROM tithes t
-            JOIN members m ON t.member_id = m.id
-            WHERE $where
-            ORDER BY t.tithe_date DESC
-        ";
-        
-        $result = $conn->query($query);
+
+        if($filter_month !== '') {
+            $stmt = $conn->prepare("
+                SELECT
+                    m.full_name,
+                    m.department,
+                    t.amount,
+                    t.date_paid,
+                    t.month_covered,
+                    t.payment_method
+                FROM tithes t
+                JOIN members m ON t.member_id = m.id
+                WHERE DATE_FORMAT(t.date_paid, '%Y-%m') = ?
+                ORDER BY t.date_paid DESC, m.full_name ASC
+            ");
+            $stmt->bind_param("s", $filter_month);
+            $stmt->execute();
+            $result = $stmt->get_result();
+        } else {
+            $query = "
+                SELECT
+                    m.full_name,
+                    m.department,
+                    t.amount,
+                    t.date_paid,
+                    t.month_covered,
+                    t.payment_method
+                FROM tithes t
+                JOIN members m ON t.member_id = m.id
+                ORDER BY t.date_paid DESC, m.full_name ASC
+            ";
+            $result = $conn->query($query);
+        }
         
         $total_amount = 0;
         
@@ -330,13 +358,16 @@ class PDFExporter {
             .footer { margin-top: 20px; font-size: 10px; color: #666; border-top: 1px solid #ddd; padding-top: 10px; }
         </style>
         
-        <h1>⛪ Tithe Report</h1>
+        <h1><i class="fa-solid fa-church me-1"></i>Tithe Report</h1>
+        ' . ($filter_month !== '' ? '<p>Month: ' . htmlspecialchars(date('F Y', strtotime($filter_month . '-01'))) . '</p>' : '') . '
         <p>Generated on: ' . date('F d, Y \a\t g:i A') . '</p>
         
         <table>
             <thead>
                 <tr>
                     <th>Member Name</th>
+                    <th>Department</th>
+                    <th>Month Covered</th>
                     <th>Amount</th>
                     <th>Date</th>
                     <th>Payment Method</th>
@@ -350,8 +381,10 @@ class PDFExporter {
             $html .= '
                 <tr>
                     <td>' . htmlspecialchars($row['full_name']) . '</td>
-                    <td class="amount">₦' . number_format($row['amount'], 2) . '</td>
-                    <td>' . date('M d, Y', strtotime($row['tithe_date'])) . '</td>
+                    <td>' . htmlspecialchars($row['department'] ?? '-') . '</td>
+                    <td>' . htmlspecialchars($row['month_covered'] ?? '-') . '</td>
+                    <td class="amount">GHS ' . number_format($row['amount'], 2) . '</td>
+                    <td>' . date('M d, Y', strtotime($row['date_paid'])) . '</td>
                     <td>' . htmlspecialchars($row['payment_method']) . '</td>
                 </tr>
             ';
@@ -359,8 +392,8 @@ class PDFExporter {
         
         $html .= '
                 <tr class="total-row">
-                    <td>TOTAL</td>
-                    <td class="amount" style="color: #C9A84C;">₦' . number_format($total_amount, 2) . '</td>
+                    <td colspan="3">TOTAL</td>
+                    <td class="amount" style="color: #C9A84C;">GHS ' . number_format($total_amount, 2) . '</td>
                     <td colspan="2"></td>
                 </tr>
             </tbody>
@@ -376,18 +409,161 @@ class PDFExporter {
     }
     
     /**
-     * Generate PDF from HTML using built-in PHP
+     * Generate Finance HTML content
      */
-    private static function generatePDF($title, $html) {
-        // For modern implementation, we'll use a simple approach
-        // that outputs the HTML with proper styling
+    private static function generateFinanceHTML($year = null) {
+        global $conn;
+
+        $filter_year = $year ? intval($year) : intval(date('Y'));
+        if($filter_year < 2000 || $filter_year > 2100) {
+            $filter_year = intval(date('Y'));
+        }
+
+        $stmt = $conn->prepare("
+            SELECT
+                SUM(f.total_tithe) as tithe,
+                SUM(f.total_offering) as offering,
+                SUM(f.total_special) as special,
+                (SUM(f.total_tithe) + SUM(f.total_offering) + SUM(f.total_special)) as grand
+            FROM service_finance f
+            JOIN services s ON f.service_id = s.id
+            WHERE YEAR(s.service_date) = ?
+        ");
+        $stmt->bind_param("i", $filter_year);
+        $stmt->execute();
+        $totals = $stmt->get_result()->fetch_assoc();
+
+        $total_tithe = $totals['tithe'] ?? 0;
+        $total_offering = $totals['offering'] ?? 0;
+        $total_special = $totals['special'] ?? 0;
+        $grand_total = $totals['grand'] ?? 0;
+
+        $stmt2 = $conn->prepare("
+            SELECT
+                s.service_name,
+                s.service_date,
+                s.service_type,
+                f.total_tithe,
+                f.total_offering,
+                f.total_special,
+                f.notes,
+                (f.total_tithe + f.total_offering + f.total_special) as total
+            FROM service_finance f
+            JOIN services s ON f.service_id = s.id
+            WHERE YEAR(s.service_date) = ?
+            ORDER BY s.service_date DESC
+        ");
+        $stmt2->bind_param("i", $filter_year);
+        $stmt2->execute();
+        $records = $stmt2->get_result();
+
+        $html = '
+        <style>
+            body { font-family: Arial, sans-serif; font-size: 11px; color: #333; }
+            h1 { color: #1B2A4A; border-bottom: 3px solid #C9A84C; padding-bottom: 10px; }
+            .summary { margin: 20px 0; display: flex; gap: 12px; flex-wrap: wrap; }
+            .summary-box {
+                border: 1px solid #ddd;
+                border-left: 4px solid #1B2A4A;
+                padding: 12px;
+                min-width: 180px;
+                background: #f9f9f9;
+            }
+            .summary-box strong { display: block; color: #1B2A4A; margin-bottom: 6px; }
+            table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+            th { background-color: #1B2A4A; color: white; padding: 10px; text-align: left; font-weight: bold; }
+            td { padding: 8px; border-bottom: 1px solid #ddd; }
+            tr:nth-child(even) { background-color: #f9f9f9; }
+            .footer { margin-top: 20px; font-size: 10px; color: #666; border-top: 1px solid #ddd; padding-top: 10px; }
+        </style>
+
+        <h1>Finance Report</h1>
+        <p>Year: ' . $filter_year . '</p>
+        <p>Generated on: ' . date('F d, Y \a\t g:i A') . '</p>
+
+        <div class="summary">
+            <div class="summary-box">
+                <strong>Grand Total</strong>
+                GHS ' . number_format($grand_total, 2) . '
+            </div>
+            <div class="summary-box">
+                <strong>Total Tithe</strong>
+                GHS ' . number_format($total_tithe, 2) . '
+            </div>
+            <div class="summary-box">
+                <strong>Total Offering</strong>
+                GHS ' . number_format($total_offering, 2) . '
+            </div>
+            <div class="summary-box">
+                <strong>Total Special Seed</strong>
+                GHS ' . number_format($total_special, 2) . '
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Tithe</th>
+                    <th>Offering</th>
+                    <th>Special</th>
+                    <th>Total</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+        ';
+
+        while($row = $records->fetch_assoc()) {
+            $html .= '
+                <tr>
+                    <td>' . htmlspecialchars($row['service_name']) . '</td>
+                    <td>' . htmlspecialchars($row['service_type'] ?: 'Special') . '</td>
+                    <td>' . date('M d, Y', strtotime($row['service_date'])) . '</td>
+                    <td>GHS ' . number_format($row['total_tithe'], 2) . '</td>
+                    <td>GHS ' . number_format($row['total_offering'], 2) . '</td>
+                    <td>GHS ' . number_format($row['total_special'], 2) . '</td>
+                    <td>GHS ' . number_format($row['total'], 2) . '</td>
+                    <td>' . htmlspecialchars($row['notes'] ?? '-') . '</td>
+                </tr>
+            ';
+        }
+
+        $html .= '
+            </tbody>
+        </table>
+
+        <div class="footer">
+            <p>Church Management System © ' . date('Y') . '</p>
+        </div>
+        ';
+
+        return $html;
+    }
+
+    /**
+     * Render a print-friendly document that users can save as PDF.
+     */
+    private static function renderPrintableDocument($title, $html) {
+        if (ob_get_length()) {
+            ob_clean();
+        }
+
+        header('Content-Type: text/html; charset=UTF-8');
         
         echo '<!DOCTYPE html>
         <html>
         <head>
             <meta charset="UTF-8">
             <title>' . $title . '</title>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
             <style>
+                @page {
+                    size: A4;
+                    margin: 12mm;
+                }
                 @media print {
                     body { margin: 0; padding: 0; }
                     .no-print { display: none; }
@@ -396,13 +572,37 @@ class PDFExporter {
                     font-family: Arial, sans-serif;
                     margin: 20px;
                     line-height: 1.6;
+                    color: #222;
+                    background: #fff;
+                }
+                .print-toolbar {
+                    margin-bottom: 20px;
+                    display: flex;
+                    justify-content: flex-end;
+                    gap: 10px;
+                }
+                .print-button {
+                    border: none;
+                    background: #1B2A4A;
+                    color: #fff;
+                    padding: 10px 16px;
+                    cursor: pointer;
+                    border-radius: 6px;
+                    font-size: 14px;
+                }
+                .print-button.secondary {
+                    background: #C9A84C;
+                    color: #1B2A4A;
                 }
             </style>
         </head>
         <body>
+            <div class="print-toolbar no-print">
+                <button class="print-button" onclick="window.print()">Print / Save as PDF</button>
+                <button class="print-button secondary" onclick="window.close()">Close</button>
+            </div>
             ' . $html . '
             <script>
-                // Auto-trigger print dialog (user can save as PDF)
                 window.onload = function() {
                     window.print();
                 };
@@ -437,6 +637,10 @@ if(isset($_GET['action'])) {
             $month = $_GET['month'] ?? null;
             $year = $_GET['year'] ?? null;
             PDFExporter::exportTitheReport($month, $year);
+            break;
+        case 'finance':
+            $year = $_GET['year'] ?? null;
+            PDFExporter::exportFinanceReport($year);
             break;
         default:
             echo "Invalid export action";

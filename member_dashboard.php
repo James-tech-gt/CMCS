@@ -63,7 +63,7 @@ include 'header.php';
                     <?php if($member): ?>
                         Member since <?php echo date('M Y', strtotime($member['date_joined'] ?? $member['created_at'])); ?>
                         <?php if(!empty($member['department'])): ?>
-                        &nbsp;|&nbsp; 🏢 <?php echo htmlspecialchars($member['department']); ?>
+                        &nbsp;|&nbsp; <i class="fa-solid fa-building-user me-1"></i><?php echo htmlspecialchars($member['department']); ?>
                         <?php endif; ?>
                     <?php endif; ?>
                 </p>
@@ -74,8 +74,8 @@ include 'header.php';
 <div class="row g-3 mb-4">
     <div class="col-md-3">
         <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
-            <div class="fs-2" style="color:#ffffff;">📋</div>
-            <h6 style="color:#C9A84C !important;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">My Attendance</h6>
+            <div class="fs-2" style="color:#ffffff;"><i class="fa-solid fa-clipboard-check"></i></div>
+            <h6 style="color:#ffffff !important;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">My Attendance</h6>
             <h2 style="color:#ffffff !important;font-weight:700;margin-bottom:0;"><?php echo $my_attendance_count; ?></h2>
             <small style="color:rgba(255,255,255,0.65);">services attended</small>
         </div>
@@ -156,7 +156,7 @@ include 'header.php';
         <?php else: ?>
         <div class="text-center py-4">
             <p class="text-muted mt-2">No attendance records yet.</p>
-            <a href="scan.php" class="btn btn-sm btn-outline-warning mt-1">Scan QR to mark attendance →</a>
+            <a href="scan.php" class="btn btn-sm btn-outline-warning mt-1">Scan QR to mark attendance <i class="fa-solid fa-arrow-right ms-1"></i></a>
         </div>
         <?php endif; ?>
     </div>
@@ -164,13 +164,13 @@ include 'header.php';
 
 <div class="card shadow-sm border-0 mb-4">
     <div class="card-body p-4">
-        <h5 class="mb-3">Quick Actions</h5>
+        <h5 class="mb-3"><i class="fa-solid fa-bolt me-1"></i>Quick Actions</h5>
         <div class="row g-3">
             <div class="col-md-6">
                 <a href="scan.php" class="btn btn-outline-warning w-100">Scan QR Attendance</a>
             </div>
             <div class="col-md-6">
-                <a href="profile.php" class="btn btn-outline-warning w-100">My Profile</a>
+                <a href="profile.php" class="btn btn-outline-warning w-100"><i class="fa-solid fa-user me-1"></i>My Profile</a>
             </div>
         </div>
     </div>
@@ -189,16 +189,16 @@ $latest_ann = $conn->query("
 <div class="card shadow-sm border-0 mb-4">
     <div class="card-body p-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="mb-0">Latest Announcements</h5>
-            <a href="announcements.php" class="btn btn-outline-warning btn-sm">View All →</a>
+            <h5 class="mb-0"><i class="fa-solid fa-bullhorn me-1"></i>Latest Announcements</h5>
+            <a href="announcements.php" class="btn btn-outline-warning btn-sm">View All <i class="fa-solid fa-arrow-right ms-1"></i></a>
         </div>
         <?php if($latest_ann && $latest_ann->num_rows > 0): ?>
             <?php while($ann = $latest_ann->fetch_assoc()): ?>
             <div class="border-bottom pb-3 mb-3">
                 <div class="fw-bold"><?php echo htmlspecialchars($ann['title']); ?></div>
                 <div class="text-muted" style="font-size:12px;">
-                    📅 <?php echo date('F d, Y', strtotime($ann['created_at'])); ?>
-                    · 👤 <?php echo htmlspecialchars($ann['full_name']); ?>
+                    <i class="fa-regular fa-calendar me-1"></i><?php echo date('F d, Y', strtotime($ann['created_at'])); ?>
+                    · <i class="fa-solid fa-user me-1"></i><?php echo htmlspecialchars($ann['full_name']); ?>
                 </div>
                 <div style="font-size:14px;margin-top:4px;">
                     <?php echo nl2br(htmlspecialchars(substr($ann['body'], 0, 120))); ?>

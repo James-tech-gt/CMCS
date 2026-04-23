@@ -25,7 +25,7 @@ function markAttendanceFromKiosk($conn, $token, &$success, &$success_member, &$e
     $qr = $stmt->get_result()->fetch_assoc();
 
     if(!$qr){
-        $error = "❌ This QR code has expired or is invalid.";
+        $error = "This QR code has expired or is invalid.";
         return;
     }
 
@@ -95,6 +95,7 @@ if(isset($_POST['token']) && !empty($_POST['token'])){
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mark Attendance — Church Kiosk</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -499,13 +500,13 @@ if(isset($_POST['token']) && !empty($_POST['token'])){
 <div class="kiosk-container">
 
     <div class="kiosk-header">
-        <h1>⛪ Mark Attendance</h1>
+        <h1><i class="fa-solid fa-church me-1"></i>Mark Attendance</h1>
         <p>Scan your QR code to check in</p>
     </div>
 
     <?php if($success && $success_member): ?>
     <div class="success-message">
-        <h3>✅ Attendance Marked!</h3>
+        <h3><i class="fa-solid fa-circle-check me-1"></i>Attendance Marked!</h3>
         <p>
             <strong><?php echo htmlspecialchars($success_member); ?></strong><br>
             For: <?php echo htmlspecialchars($success); ?>
@@ -518,7 +519,7 @@ if(isset($_POST['token']) && !empty($_POST['token'])){
     </script>
     <?php elseif($registration_needed): ?>
     <div class="registration-prompt">
-        <h3>📋 Not Yet Registered?</h3>
+        <h3><i class="fa-solid fa-clipboard-list me-1"></i>Not Yet Registered?</h3>
         <p>
             Your QR code is valid, but we don't have your information in our system yet. 
             Please register to join our community and start marking your attendance.
@@ -547,7 +548,7 @@ if(isset($_POST['token']) && !empty($_POST['token'])){
     </form>
 
     <div class="scanner-info">
-        📱 <strong>Position your QR code</strong> in front of the camera.<br>
+        <i class="fa-solid fa-mobile-screen-button me-1"></i><strong>Position your QR code</strong> in front of the camera.<br>
         It will automatically scan when recognized.
     </div>
 

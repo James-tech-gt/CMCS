@@ -79,66 +79,66 @@ include 'header.php';
 </div>
 
 <!-- Monthly Overview -->
-<h5 class="mb-3" style="color:#1B2A4A;">📅 <?php echo date('F Y'); ?> Overview</h5>
+<h5 class="mb-3" style="color:#1B2A4A;"><i class="fa-regular fa-calendar me-1"></i><?php echo date('F Y'); ?> Overview</h5>
 <div class="row g-3 mb-4">
 
     <div class="col-md-3">
-        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
-            <div class="fs-2">🙏</div>
-            <h6 style="color:#C9A84C;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Tithes This Month</h6>
+        <div class="card treasurer-stat-card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;">
+            <div class="fs-2" style="color:#ffffff;"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+            <h6 style="color:#ffffff;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Tithes This Month</h6>
             <h3 style="color:#ffffff;font-weight:700;margin-bottom:0;">GHS <?php echo number_format($total_tithes_month, 2); ?></h3>
-            <small style="color:rgba(255,255,255,0.65);"><?php echo $tithe_payers_month; ?> members paid</small>
+            <small style="color:rgba(255,255,255,0.82);"><?php echo $tithe_payers_month; ?> members paid</small>
         </div>
     </div>
 
     <div class="col-md-3">
-        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
-            <div class="fs-2">💰</div>
-            <h6 style="color:#C9A84C;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Contributions</h6>
+        <div class="card treasurer-stat-card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;">
+            <div class="fs-2" style="color:#ffffff;"><i class="fa-solid fa-coins"></i></div>
+            <h6 style="color:#ffffff;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Contributions</h6>
             <h3 style="color:#ffffff;font-weight:700;margin-bottom:0;"><?php echo $total_contributions; ?></h3>
-            <small style="color:rgba(255,255,255,0.65);">total entries</small>
+            <small style="color:rgba(255,255,255,0.82);">total entries</small>
         </div>
     </div>
 
     <div class="col-md-3">
-        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
-            <div class="fs-2">⛪</div>
-            <h6 style="color:#C9A84C;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Service Finance</h6>
+        <div class="card treasurer-stat-card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;">
+            <div class="fs-2" style="color:#ffffff;"><i class="fa-solid fa-building-columns"></i></div>
+            <h6 style="color:#ffffff;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Service Finance</h6>
             <h3 style="color:#ffffff;font-weight:700;margin-bottom:0;">GHS <?php echo number_format($total_service_finance, 2); ?></h3>
-            <small style="color:rgba(255,255,255,0.65);">tithe + offering + special</small>
+            <small style="color:rgba(255,255,255,0.82);">tithe + offering + special</small>
         </div>
     </div>
 
     <div class="col-md-3">
-        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
-            <div class="fs-2">👥</div>
-            <h6 style="color:#C9A84C;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Total Members</h6>
+        <div class="card treasurer-stat-card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;">
+            <div class="fs-2" style="color:#ffffff;"><i class="fa-solid fa-users"></i></div>
+            <h6 style="color:#ffffff;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Total Members</h6>
             <h3 style="color:#ffffff;font-weight:700;margin-bottom:0;"><?php echo $total_members; ?></h3>
-            <small style="color:rgba(255,255,255,0.65);">registered members</small>
+            <small style="color:rgba(255,255,255,0.82);">registered members</small>
         </div>
     </div>
 
 </div>
 
 <!-- All Time Overview -->
-<h5 class="mb-3" style="color:#1B2A4A;">📊 All Time Overview</h5>
+<h5 class="mb-3" style="color:#1B2A4A;"><i class="fa-solid fa-chart-line me-1"></i>All Time Overview</h5>
 <div class="row g-3 mb-4">
 
     <div class="col-md-6">
-        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
-            <div class="fs-2">📈</div>
-            <h6 style="color:#C9A84C;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Total Tithes Collected</h6>
+        <div class="card treasurer-stat-card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;">
+            <div class="fs-2" style="color:#ffffff;"><i class="fa-solid fa-arrow-trend-up"></i></div>
+            <h6 style="color:#ffffff;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Total Tithes Collected</h6>
             <h3 style="color:#ffffff;font-weight:700;margin-bottom:0;">GHS <?php echo number_format($total_tithes_all, 2); ?></h3>
-            <small style="color:rgba(255,255,255,0.65);">all time</small>
+            <small style="color:rgba(255,255,255,0.82);">all time</small>
         </div>
     </div>
 
     <div class="col-md-6">
-        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
-            <div class="fs-2">🤝</div>
-            <h6 style="color:#C9A84C;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Total Fundraising Collected</h6>
+        <div class="card treasurer-stat-card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;">
+            <div class="fs-2" style="color:#ffffff;"><i class="fa-solid fa-handshake-angle"></i></div>
+            <h6 style="color:#ffffff;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Total Fundraising Collected</h6>
             <h3 style="color:#ffffff;font-weight:700;margin-bottom:0;">GHS <?php echo number_format($total_contrib_amount, 2); ?></h3>
-            <small style="color:rgba(255,255,255,0.65);">all time</small>
+            <small style="color:rgba(255,255,255,0.82);">all time</small>
         </div>
     </div>
 
@@ -152,7 +152,7 @@ include 'header.php';
             <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="mb-0" style="color:#1B2A4A;">Recent Tithes</h5>
-                    <a href="tithes.php" class="btn btn-outline-warning btn-sm">View All →</a>
+                    <a href="tithes.php" class="btn btn-outline-warning btn-sm">View All <i class="fa-solid fa-arrow-right ms-1"></i></a>
                 </div>
                 <?php if($recent_tithes->num_rows > 0): ?>
                 <div class="table-responsive">
@@ -189,7 +189,7 @@ include 'header.php';
             <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="mb-0" style="color:#1B2A4A;">Recent Contributions</h5>
-                    <a href="fundraising.php" class="btn btn-outline-warning btn-sm">View All →</a>
+                    <a href="fundraising.php" class="btn btn-outline-warning btn-sm">View All <i class="fa-solid fa-arrow-right ms-1"></i></a>
                 </div>
                 <?php if($recent_contribs->num_rows > 0): ?>
                 <div class="table-responsive">
@@ -226,7 +226,7 @@ include 'header.php';
 <!-- Quick Actions -->
 <div class="card shadow-sm border-0 mb-4" style="border-radius:14px;">
     <div class="card-body p-4">
-        <h5 class="mb-3" style="color:#1B2A4A;">Quick Actions</h5>
+        <h5 class="mb-3" style="color:#1B2A4A;"><i class="fa-solid fa-bolt me-1"></i>Quick Actions</h5>
         <div class="row g-3">
             <div class="col-md-3">
                 <a href="tithes.php" class="btn btn-outline-warning w-100">Record Tithe</a>
@@ -248,8 +248,8 @@ include 'header.php';
 <div class="card shadow-sm border-0 mb-4" style="border-radius:14px;">
     <div class="card-body p-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="mb-0" style="color:#1B2A4A;">Upcoming Services</h5>
-            <a href="view_services.php" class="btn btn-outline-warning btn-sm">View All →</a>
+            <h5 class="mb-0" style="color:#1B2A4A;"><i class="fa-solid fa-church me-1"></i>Upcoming Services</h5>
+            <a href="view_services.php" class="btn btn-outline-warning btn-sm">View All <i class="fa-solid fa-arrow-right ms-1"></i></a>
         </div>
         <?php if($upcoming->num_rows > 0): ?>
         <div class="row g-3">
@@ -277,7 +277,7 @@ include 'header.php';
                         </div>
                         <?php if(!empty($s['location'])): ?>
                         <div style="font-size:12px;color:#718096;">
-                            📍 <?php echo htmlspecialchars($s['location']); ?>
+                            <i class="fa-solid fa-location-dot me-1"></i><?php echo htmlspecialchars($s['location']); ?>
                         </div>
                         <?php endif; ?>
                     </div>
@@ -304,8 +304,8 @@ $latest_ann = $conn->query("
 <div class="card shadow-sm border-0 mb-4" style="border-radius:14px;">
     <div class="card-body p-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="mb-0" style="color:#1B2A4A;">Latest Announcements</h5>
-            <a href="announcements.php" class="btn btn-outline-warning btn-sm">View All →</a>
+            <h5 class="mb-0" style="color:#1B2A4A;"><i class="fa-solid fa-bullhorn me-1"></i>Latest Announcements</h5>
+            <a href="announcements.php" class="btn btn-outline-warning btn-sm">View All <i class="fa-solid fa-arrow-right ms-1"></i></a>
         </div>
         <?php if($latest_ann->num_rows > 0): ?>
             <?php while($ann = $latest_ann->fetch_assoc()): ?>
@@ -314,8 +314,8 @@ $latest_ann = $conn->query("
                     <?php echo htmlspecialchars($ann['title']); ?>
                 </div>
                 <div class="text-muted" style="font-size:12px;">
-                    📅 <?php echo date('F d, Y', strtotime($ann['created_at'])); ?>
-                    · 👤 <?php echo htmlspecialchars($ann['full_name']); ?>
+                    <i class="fa-regular fa-calendar me-1"></i><?php echo date('F d, Y', strtotime($ann['created_at'])); ?>
+                    · <i class="fa-solid fa-user me-1"></i><?php echo htmlspecialchars($ann['full_name']); ?>
                 </div>
                 <div style="font-size:14px;margin-top:4px;color:#4A5568;">
                     <?php echo nl2br(htmlspecialchars(substr($ann['body'], 0, 120))); ?>

@@ -123,14 +123,14 @@ include 'header.php';
 <!-- Flash -->
 <?php if(isset($_SESSION['flash'])): ?>
 <div class="alert alert-success alert-dismissible mb-4">
-    ✅ <?php echo htmlspecialchars($_SESSION['flash']); unset($_SESSION['flash']); ?>
+    <i class="fa-solid fa-circle-check me-1"></i><?php echo htmlspecialchars($_SESSION['flash']); unset($_SESSION['flash']); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
 
 <?php if($error): ?>
 <div class="alert alert-danger alert-dismissible mb-4">
-    ❌ <?php echo htmlspecialchars($error); ?>
+    <i class="fa-solid fa-circle-xmark me-1"></i><?php echo htmlspecialchars($error); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
@@ -142,7 +142,7 @@ include 'header.php';
         <div class="card shadow-sm border-0 text-center p-3"
              style="border-radius:14px;
                     background:linear-gradient(135deg,#1B2A4A,#243860);">
-            <div class="fs-2" style="color:#ffffff;">🏦</div>
+            <div class="fs-2" style="color:#ffffff;"><i class="fa-solid fa-building-columns"></i></div>
             <h6 style="color:#ffffff !important;font-weight:600;margin-bottom:4px;">
                 Total Collected
             </h6>
@@ -156,7 +156,7 @@ include 'header.php';
         <div class="card shadow-sm border-0 text-center p-3"
              style="border-radius:14px;
                     background:linear-gradient(135deg,#C9A84C,#B8962E);">
-            <div class="fs-2" style="color:#ffffff;">📅</div>
+            <div class="fs-2" style="color:#ffffff;"><i class="fa-regular fa-calendar"></i></div>
             <h6 style="color:#ffffff !important;font-weight:600;margin-bottom:4px;">
                 This Month
             </h6>
@@ -170,7 +170,7 @@ include 'header.php';
         <div class="card shadow-sm border-0 text-center p-3"
              style="border-radius:14px;
                     background:linear-gradient(135deg,#1B2A4A,#243860);">
-            <div class="fs-2" style="color:#ffffff;">👥</div>
+            <div class="fs-2" style="color:#ffffff;"><i class="fa-solid fa-users"></i></div>
             <h6 style="color:#ffffff !important;font-weight:600;margin-bottom:4px;">
                 Members Paid This Month
             </h6>
@@ -210,7 +210,7 @@ include 'header.php';
                                     box-shadow:0 4px 12px rgba(0,0,0,0.15);">
                         </div>
                         <div id="memberSelected" style="display:none;font-size:13px;" class="text-success mt-1">
-                            ✅ <span id="memberSelectedName"></span>
+                            <i class="fa-solid fa-circle-check me-1"></i><span id="memberSelectedName"></span>
                             <a href="#" onclick="clearMember(event)"
                                class="ms-2 text-danger" style="font-size:12px;">Change</a>
                         </div>
@@ -325,9 +325,9 @@ include 'header.php';
                                     <td>
                                         <?php
                                         $icons = [
-                                            'cash'         => '💵 Cash',
-                                            'mobile_money' => '📱 Mobile Money',
-                                            'cheque'       => '🏦 Cheque',
+                                            'cash'         => '<i class="fa-solid fa-money-bill-wave me-1"></i>Cash',
+                                            'mobile_money' => '<i class="fa-solid fa-mobile-screen-button me-1"></i>Mobile Money',
+                                            'cheque'       => '<i class="fa-solid fa-building-columns me-1"></i>Cheque',
                                         ];
                                         echo $icons[$tithe['payment_method']]
                                              ?? htmlspecialchars($tithe['payment_method']);

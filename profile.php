@@ -91,7 +91,7 @@ include 'header.php';
     <div class="col-12">
         <div class="p-4 bg-light rounded shadow-sm d-flex justify-content-between align-items-center">
             <div>
-                <h1 class="display-5 mb-1">👤 My Profile</h1>
+                <h1 class="display-5 mb-1"><i class="fa-solid fa-user me-2"></i>My Profile</h1>
                 <p class="lead mb-0">View and update your personal information.</p>
             </div>
         </div>
@@ -100,14 +100,14 @@ include 'header.php';
 
 <?php if($success): ?>
 <div class="alert alert-success alert-dismissible mb-4">
-    ✅ <?php echo htmlspecialchars($success); ?>
+    <i class="fa-solid fa-circle-check me-1"></i><?php echo htmlspecialchars($success); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
 
 <?php if($error): ?>
 <div class="alert alert-danger alert-dismissible mb-4">
-    ❌ <?php echo htmlspecialchars($error); ?>
+    <i class="fa-solid fa-circle-xmark me-1"></i><?php echo htmlspecialchars($error); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
@@ -231,7 +231,7 @@ include 'header.php';
     <div class="col-md-6">
         <div class="card shadow-sm border-0" style="border-radius:14px;">
             <div class="card-body p-4">
-                <h5 class="mb-3" style="color:#1B2A4A;">🔒 Change Password</h5>
+                <h5 class="mb-3" style="color:#1B2A4A;"><i class="fa-solid fa-lock me-1"></i>Change Password</h5>
                 <form method="POST" autocomplete="off">
                     <div class="mb-3">
                         <label class="form-label">Current Password</label>

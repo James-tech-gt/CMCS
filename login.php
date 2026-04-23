@@ -19,6 +19,7 @@ if(isset($_SESSION['user_id'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login — CMCS</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
@@ -176,7 +177,7 @@ if(isset($_SESSION['user_id'])) {
 
     <!-- Logo -->
     <div class="login-logo">
-        <h2>⛪ CMCS</h2>
+        <h2><i class="fa-solid fa-church me-1"></i>CMCS</h2>
         <p>Church Management & Communication System</p>
     </div>
 
@@ -189,7 +190,7 @@ if(isset($_SESSION['user_id'])) {
         <?php if(isset($_GET['error'])): ?>
         <?php if($_GET['error'] == 'invalid_credentials'): ?>
         <div class="alert alert-danger mb-3">
-            ❌ Incorrect email or password. Please try again.
+            <i class="fa-solid fa-circle-xmark me-1"></i>Incorrect email or password. Please try again.
         </div>
         <?php elseif($_GET['error'] == 'too_many_attempts'): ?>
         <div class="alert alert-warning mb-3">

@@ -134,14 +134,14 @@ include 'header.php';
 <!-- Flash Message -->
 <?php if(isset($_SESSION['flash'])): ?>
 <div class="alert alert-success alert-dismissible">
-    ✅ <?php echo $_SESSION['flash']; unset($_SESSION['flash']); ?>
+    <i class="fa-solid fa-circle-check me-1"></i><?php echo $_SESSION['flash']; unset($_SESSION['flash']); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
 
 <?php if($error): ?>
 <div class="alert alert-danger alert-dismissible">
-    ❌ <?php echo $error; ?>
+    <i class="fa-solid fa-circle-xmark me-1"></i><?php echo $error; ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
@@ -252,9 +252,9 @@ include 'header.php';
                                 <td>GHS <?php echo number_format($t['amount'], 2); ?></td>
                                 <td>
                                     <?php
-                                    if($t['payment_method'] == 'cash') echo '💵 Cash';
-                                    elseif($t['payment_method'] == 'mobile_money') echo '📱 Momo';
-                                    else echo '🏦 Cheque';
+                                    if($t['payment_method'] == 'cash') echo '<i class="fa-solid fa-money-bill-wave me-1"></i>Cash';
+                                    elseif($t['payment_method'] == 'mobile_money') echo '<i class="fa-solid fa-mobile-screen-button me-1"></i>Momo';
+                                    else echo '<i class="fa-solid fa-building-columns me-1"></i>Cheque';
                                     ?>
                                 </td>
                                 <td><?php echo date('M d, Y', strtotime($t['date_paid'])); ?></td>
@@ -294,10 +294,10 @@ include 'header.php';
                         <div class="btn-group w-100" role="group">
                             <input type="radio" class="btn-check" name="contrib_type" id="contrib_named" 
                                    value="named" checked onchange="toggleMemberField()">
-                            <label class="btn btn-outline-primary" for="contrib_named">👤 Named Contributor</label>
+                            <label class="btn btn-outline-primary" for="contrib_named"><i class="fa-solid fa-user me-1"></i>Named Contributor</label>
                             <input type="radio" class="btn-check" name="contrib_type" id="contrib_anon" 
                                    value="anonymous" onchange="toggleMemberField()">
-                            <label class="btn btn-outline-primary" for="contrib_anon">🔒 Anonymous Collection</label>
+                            <label class="btn btn-outline-primary" for="contrib_anon"><i class="fa-solid fa-user-secret me-1"></i>Anonymous Collection</label>
                         </div>
                         <input type="hidden" name="is_anonymous" id="is_anonymous" value="0">
                     </div>
@@ -314,7 +314,7 @@ include 'header.php';
                         </div>
                         <div id="memberSelected" style="display:none; font-size:13px;"
                              class="text-success mt-1">
-                            ✅ <span id="memberSelectedName"></span>
+                            <i class="fa-solid fa-circle-check me-1"></i><span id="memberSelectedName"></span>
                             <a href="#" onclick="clearMember(event)"
                                class="ms-2 text-danger" style="font-size:12px;">Change</a>
                         </div>
@@ -352,7 +352,7 @@ include 'header.php';
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="mb-0">All Contributions</h5>
                     <a href="fundraising_report.php" class="btn btn-outline-primary btn-sm">
-                        📊 View Report →
+                        <i class="fa-solid fa-chart-column me-1"></i>View Report <i class="fa-solid fa-arrow-right ms-1"></i>
                     </a>
                 </div>
 

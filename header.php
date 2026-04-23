@@ -55,6 +55,7 @@ $total_badge = $upcoming_count + ($show_ann_badge ? $ann_count : 0);
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Church Management System</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -413,13 +414,13 @@ $total_badge = $upcoming_count + ($show_ann_badge ? $ann_count : 0);
             aria-label="Toggle navigation menu"
             type="button"
             id="sidebarToggleBtn"
-            onclick="toggleSidebar()">☰</button>
-    <h5 class="mb-0">⛪ CMCS</h5>
+            onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+    <h5 class="mb-0"><i class="fa-solid fa-church me-1"></i>CMCS</h5>
 
     <?php if(isset($_SESSION['user_id'])): ?>
     <div class="ms-auto d-flex align-items-center gap-2" style="min-width:0;">
         <span class="user-label" style="color:rgba(255,255,255,0.7);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px;">
-            👤 <?php echo htmlspecialchars($_SESSION['username'] ?? $_SESSION['name'] ?? 'Member'); ?>
+            <i class="fa-solid fa-user me-1"></i><?php echo htmlspecialchars($_SESSION['username'] ?? $_SESSION['name'] ?? 'Member'); ?>
         </span>
 
         <!-- Bell -->
@@ -428,7 +429,7 @@ $total_badge = $upcoming_count + ($show_ann_badge ? $ann_count : 0);
                     aria-label="View notifications"
                     id="notificationBell"
                     data-bs-toggle="dropdown" aria-expanded="false">
-                🔔
+                <i class="fa-solid fa-bell"></i>
                 <?php if($total_badge > 0): ?>
                 <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notifBadge" style="font-size:10px;">
                     <?php echo $total_badge; ?>
@@ -437,16 +438,16 @@ $total_badge = $upcoming_count + ($show_ann_badge ? $ann_count : 0);
             </button>
             <div class="dropdown-menu dropdown-menu-end notif-dropdown">
                 <div class="p-3" style="background:#1B2A4A;color:#C9A84C;">
-                    <strong style="font-size:13px;">⛪ Upcoming Services</strong>
+                    <strong style="font-size:13px;"><i class="fa-solid fa-church me-1"></i>Upcoming Services</strong>
                 </div>
                 <?php if($upcoming_notif && $upcoming_notif->num_rows > 0): ?>
                     <?php while($un = $upcoming_notif->fetch_assoc()): ?>
                     <div class="p-3 border-bottom" style="font-size:13px;">
                         <div class="fw-bold"><?php echo htmlspecialchars($un['service_name']); ?></div>
                         <div class="text-muted" style="font-size:12px;">
-                            📅 <?php echo date('D, M d Y', strtotime($un['service_date'])); ?>
-                            <?php if(!empty($un['service_time'])): ?>· ⏰ <?php echo date('h:i A', strtotime($un['service_time'])); ?><?php endif; ?>
-                            <?php if(!empty($un['location'])): ?><br>📍 <?php echo htmlspecialchars($un['location']); ?><?php endif; ?>
+                            <i class="fa-regular fa-calendar me-1"></i><?php echo date('D, M d Y', strtotime($un['service_date'])); ?>
+                            <?php if(!empty($un['service_time'])): ?> · <i class="fa-regular fa-clock me-1"></i><?php echo date('h:i A', strtotime($un['service_time'])); ?><?php endif; ?>
+                            <?php if(!empty($un['location'])): ?><br><i class="fa-solid fa-location-dot me-1"></i><?php echo htmlspecialchars($un['location']); ?><?php endif; ?>
                         </div>
                     </div>
                     <?php endwhile; ?>
@@ -454,32 +455,32 @@ $total_badge = $upcoming_count + ($show_ann_badge ? $ann_count : 0);
                 <div class="p-3 text-muted" style="font-size:13px;">No upcoming services in the next 7 days.</div>
                 <?php endif; ?>
                 <div class="p-2 text-center" style="background:#f8f9fa;">
-                    <a href="view_services.php" style="font-size:12px;color:#1B2A4A;">View all services →</a>
+                    <a href="view_services.php" style="font-size:12px;color:#1B2A4A;">View all services <i class="fa-solid fa-arrow-right ms-1"></i></a>
                 </div>
 
                 <?php if($show_ann_badge && $ann_preview && $ann_preview->num_rows > 0): ?>
                 <div class="p-3" style="background:#1B2A4A;color:#C9A84C;">
-                    <strong style="font-size:13px;">📢 New Announcements</strong>
+                    <strong style="font-size:13px;"><i class="fa-solid fa-bullhorn me-1"></i>New Announcements</strong>
                 </div>
                 <?php while($ap = $ann_preview->fetch_assoc()): ?>
                 <div class="p-3 border-bottom" style="font-size:13px;">
                     <div class="fw-bold"><?php echo htmlspecialchars($ap['title']); ?></div>
                     <div class="text-muted" style="font-size:12px;">
-                        📅 <?php echo date('D, M d Y', strtotime($ap['created_at'])); ?>
+                        <i class="fa-regular fa-calendar me-1"></i><?php echo date('D, M d Y', strtotime($ap['created_at'])); ?>
                     </div>
                 </div>
                 <?php endwhile; ?>
                 <div class="p-2 text-center" style="background:#f8f9fa;">
-                    <a href="announcements.php" style="font-size:12px;color:#1B2A4A;">View all announcements →</a>
+                    <a href="announcements.php" style="font-size:12px;color:#1B2A4A;">View all announcements <i class="fa-solid fa-arrow-right ms-1"></i></a>
                 </div>
                 <?php endif; ?>
             </div>
         </div>
 
-        <a href="profile.php" class="btn btn-sm btn-outline-light flex-shrink-0">👤 <span class="d-none d-sm-inline">Profile</span></a>
+        <a href="profile.php" class="btn btn-sm btn-outline-light flex-shrink-0"><i class="fa-solid fa-user me-1"></i><span class="d-none d-sm-inline">Profile</span></a>
         <a href="logout.php" class="btn btn-sm btn-outline-light flex-shrink-0">
             <span class="d-none d-sm-inline">Logout</span>
-            <span class="d-sm-none">⏏</span>
+            <span class="d-sm-none"><i class="fa-solid fa-right-from-bracket"></i></span>
         </a>
     </div>
     <?php endif; ?>

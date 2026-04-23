@@ -66,6 +66,7 @@ if($valid && $_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reset Password — CMCS</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
@@ -98,7 +99,7 @@ if($valid && $_SERVER['REQUEST_METHOD'] === 'POST') {
 <div class="wrapper">
 
     <div class="logo">
-        <h2>⛪ CMCS</h2>
+        <h2><i class="fa-solid fa-church me-1"></i>CMCS</h2>
         <p>Church Management & Communication System</p>
     </div>
 
@@ -106,12 +107,12 @@ if($valid && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <?php if($success): ?>
         <div style="text-align:center;">
-            <div style="font-size:56px;">✅</div>
+            <div style="font-size:56px;"><i class="fa-solid fa-circle-check"></i></div>
             <h3 style="margin-top:16px;">Password Reset!</h3>
             <p class="subtitle">Your password has been updated successfully.</p>
             <a href="login.php" class="btn-submit"
                style="display:block;text-decoration:none;text-align:center;">
-                Go to Login →
+                Go to Login <i class="fa-solid fa-arrow-right ms-1"></i>
             </a>
         </div>
 
@@ -122,7 +123,7 @@ if($valid && $_SERVER['REQUEST_METHOD'] === 'POST') {
             <p class="subtitle"><?php echo htmlspecialchars($error); ?></p>
             <a href="forgot_password.php" class="btn-submit"
                style="display:block;text-decoration:none;text-align:center;">
-                Request New Link →
+                Request New Link <i class="fa-solid fa-arrow-right ms-1"></i>
             </a>
         </div>
 
@@ -137,7 +138,7 @@ if($valid && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <?php if($error): ?>
         <div class="alert alert-danger mb-3">
-            ❌ <?php echo htmlspecialchars($error); ?>
+            <i class="fa-solid fa-circle-xmark me-1"></i><?php echo htmlspecialchars($error); ?>
         </div>
         <?php endif; ?>
 
@@ -158,12 +159,12 @@ if($valid && $_SERVER['REQUEST_METHOD'] === 'POST') {
                        class="form-control" required minlength="8">
             </div>
             <button type="submit" class="btn-submit">
-                🔑 Reset Password
+                <i class="fa-solid fa-key me-1"></i>Reset Password
             </button>
         </form>
 
         <div class="back-link">
-            <a href="login.php">← Back to Login</a>
+            <a href="login.php"><i class="fa-solid fa-arrow-left me-1"></i>Back to Login</a>
         </div>
 
         <?php endif; ?>

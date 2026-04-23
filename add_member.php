@@ -90,10 +90,10 @@ include 'header.php';
     <div class="col-12">
         <div class="p-4 bg-light rounded shadow-sm d-flex justify-content-between align-items-center">
             <div>
-                <h1 class="display-5 mb-0">➕ Add Member</h1>
+                <h1 class="display-5 mb-0"><i class="fa-solid fa-user-plus me-2"></i>Add Member</h1>
                 <p class="lead mb-0">Add a new church member and create their login account.</p>
             </div>
-            <a href="members.php" class="btn btn-outline-warning">← Back to Members</a>
+            <a href="members.php" class="btn btn-outline-warning"><i class="fa-solid fa-arrow-left me-1"></i>Back to Members</a>
         </div>
     </div>
 </div>
@@ -101,7 +101,7 @@ include 'header.php';
 <!-- Error -->
 <?php if($error): ?>
 <div class="alert alert-danger mb-4">
-    ❌ <?php echo htmlspecialchars($error); ?>
+    <i class="fa-solid fa-circle-xmark me-1"></i><?php echo htmlspecialchars($error); ?>
 </div>
 <?php endif; ?>
 
@@ -197,7 +197,7 @@ include 'header.php';
 
             <button type="submit" name="submit"
                     class="btn btn-warning px-5" style="font-weight:600;">
-                ➕ Add Member
+                <i class="fa-solid fa-user-plus me-1"></i>Add Member
             </button>
             <a href="members.php" class="btn btn-outline-secondary ms-2">Cancel</a>
 

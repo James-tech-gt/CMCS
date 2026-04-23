@@ -105,10 +105,10 @@ include 'header.php';
     <div class="col-12">
         <div class="p-4 bg-light rounded shadow-sm d-flex justify-content-between align-items-center">
             <div>
-                <h1 class="display-5 mb-0">✏️ Edit Member</h1>
+                <h1 class="display-5 mb-0"><i class="fa-solid fa-pen-to-square me-2"></i>Edit Member</h1>
                 <p class="lead mb-0">Update member details and keep the system in sync.</p>
             </div>
-            <a href="members.php" class="btn btn-outline-warning">← Back to Members</a>
+            <a href="members.php" class="btn btn-outline-warning"><i class="fa-solid fa-arrow-left me-1"></i>Back to Members</a>
         </div>
     </div>
 </div>
@@ -116,7 +116,7 @@ include 'header.php';
 <!-- Error -->
 <?php if($error): ?>
 <div class="alert alert-danger mb-4">
-    ❌ <?php echo htmlspecialchars($error); ?>
+    <i class="fa-solid fa-circle-xmark me-1"></i><?php echo htmlspecialchars($error); ?>
 </div>
 <?php endif; ?>
 
@@ -185,7 +185,7 @@ include 'header.php';
             <div class="d-flex gap-2 mt-2">
                 <button type="submit" name="submit"
                         class="btn btn-warning px-5" style="font-weight:600;">
-                    💾 Save Changes
+                    <i class="fa-solid fa-floppy-disk me-1"></i>Save Changes
                 </button>
                 <a href="members.php" class="btn btn-outline-secondary">Cancel</a>
             </div>

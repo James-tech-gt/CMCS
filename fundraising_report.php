@@ -82,10 +82,10 @@ include 'header.php';
                     <p class="lead mb-0">Summary of all fundraising contributions.</p>
                 </div>
                 <div class="export-button-group">
-                    <a href="pdf_export.php?action=fundraising" class="btn btn-export" target="_blank">
-                        <span class="btn-export-icon">💾</span> Export PDF
+                    <a href="pdf_export.php?action=fundraising<?php echo $filter_project !== '' ? '&project=' . urlencode($filter_project) : ''; ?>" class="btn btn-export" target="_blank">
+                        <span class="btn-export-icon"><i class="fa-solid fa-file-pdf"></i></span> Export PDF
                     </a>
-                    <a href="fundraising.php" class="btn btn-outline-warning">← Back to Fundraising</a>
+                    <a href="fundraising.php" class="btn btn-outline-warning"><i class="fa-solid fa-arrow-left me-1"></i>Back to Fundraising</a>
                 </div>
             </div>
         </div>
@@ -95,25 +95,25 @@ include 'header.php';
 <!-- Overall Stats -->
 <div class="stat-row mb-4">
     <div class="stat-card navy">
-        <div class="stat-icon">💰</div>
+        <div class="stat-icon"><i class="fa-solid fa-sack-dollar"></i></div>
         <h6 class="stat-label">Total Raised</h6>
         <h3 class="stat-value">GHS <?php echo number_format($overall['total_amount'] ?? 0, 2); ?></h3>
     </div>
 
     <div class="stat-card navy">
-        <div class="stat-icon">📋</div>
+        <div class="stat-icon"><i class="fa-solid fa-clipboard-list"></i></div>
         <h6 class="stat-label">Contributions</h6>
         <h3 class="stat-value"><?php echo $overall['total_contributions']; ?></h3>
     </div>
 
     <div class="stat-card navy">
-        <div class="stat-icon">👥</div>
+        <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
         <h6 class="stat-label">Contributors</h6>
         <h3 class="stat-value"><?php echo $overall['total_contributors']; ?></h3>
     </div>
 
     <div class="stat-card navy">
-        <div class="stat-icon">🎉</div>
+        <div class="stat-icon"><i class="fa-solid fa-diagram-project"></i></div>
         <h6 class="stat-label">Projects</h6>
         <h3 class="stat-value"><?php echo $overall['total_projects']; ?></h3>
     </div>
@@ -147,7 +147,7 @@ include 'header.php';
     <div class="col-md-4">
         <div class="card border-0 text-center p-3"
              style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;">💰</div>
+            <div style="font-size:2rem;"><i class="fa-solid fa-sack-dollar"></i></div>
             <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;"><?php echo htmlspecialchars($filter_project); ?> — Total</h6>
             <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:22px;margin:0;">GHS <?php echo number_format($proj_stats['total'], 2); ?></h3>
         </div>
@@ -155,7 +155,7 @@ include 'header.php';
     <div class="col-md-4">
         <div class="card border-0 text-center p-3"
              style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;">📋</div>
+            <div style="font-size:2rem;"><i class="fa-solid fa-clipboard-list"></i></div>
             <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">Contributions</h6>
             <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:28px;margin:0;"><?php echo $proj_stats['count']; ?></h3>
         </div>
@@ -163,7 +163,7 @@ include 'header.php';
     <div class="col-md-4">
         <div class="card border-0 text-center p-3"
              style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;">👥</div>
+            <div style="font-size:2rem;"><i class="fa-solid fa-users"></i></div>
             <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">Contributors</h6>
             <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:28px;margin:0;"><?php echo $proj_stats['contributors']; ?></h3>
         </div>
@@ -175,7 +175,7 @@ include 'header.php';
     <div class="col-md-6">
         <div class="card shadow-sm border-0" style="border-radius:14px;">
             <div class="card-body p-4">
-                <h5 class="mb-3" style="color:#1B2A4A;">🎉 Project Breakdown</h5>
+                <h5 class="mb-3" style="color:#1B2A4A;"><i class="fa-solid fa-diagram-project me-1"></i>Project Breakdown</h5>
                 <?php if($project_breakdown->num_rows > 0): ?>
                 <div class="table-responsive">
                     <table class="table table-striped table-hover mb-0">
@@ -208,7 +208,7 @@ include 'header.php';
     <div class="col-md-6">
         <div class="card shadow-sm border-0" style="border-radius:14px;">
             <div class="card-body p-4">
-                <h5 class="mb-3" style="color:#1B2A4A;">🏆 Top Contributors</h5>
+                <h5 class="mb-3" style="color:#1B2A4A;"><i class="fa-solid fa-trophy me-1"></i>Top Contributors</h5>
                 <?php if($top_contributors->num_rows > 0): ?>
                 <div class="table-responsive">
                     <table class="table table-striped table-hover mb-0">
@@ -250,14 +250,14 @@ include 'header.php';
 <div class="card shadow-sm border-0" style="border-radius:14px;">
     <div class="card-body p-4">
         <h5 class="mb-3" style="color:#1B2A4A;">
-            📋 <?php echo $filter_project ? htmlspecialchars($filter_project) : 'All'; ?> Contributions
+            <i class="fa-solid fa-clipboard-list me-1"></i><?php echo $filter_project ? htmlspecialchars($filter_project) : 'All'; ?> Contributions
         </h5>
         <div class="mb-3">
             <input type="text" id="contribSearch" class="form-control"
-                   placeholder="🔎 Search by member name or project...">
+                   placeholder="Search by member name or project...">
         </div>
         <div id="notFoundMsg" class="alert alert-warning" style="display:none;">
-            😕 No contributions found matching your search.
+            <i class="fa-solid fa-circle-exclamation me-1"></i>No contributions found matching your search.
         </div>
         <div class="table-responsive">
             <table class="table table-striped table-bordered table-hover" id="contribTable">

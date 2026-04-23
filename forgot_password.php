@@ -56,6 +56,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Forgot Password — CMCS</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
@@ -128,7 +129,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
 <div class="wrapper">
 
     <div class="logo">
-        <h2>⛪ CMCS</h2>
+        <h2><i class="fa-solid fa-church me-1"></i>CMCS</h2>
         <p>Church Management & Communication System</p>
     </div>
 
@@ -137,7 +138,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php if($success): ?>
 
             <div style="text-align:center; margin-bottom:20px;">
-                <div style="font-size:48px;">✅</div>
+                <div style="font-size:48px;"><i class="fa-solid fa-circle-check"></i></div>
                 <h3 style="margin-top:12px;">Check your details</h3>
                 <p class="subtitle">
                     If that email exists, a reset link has been generated.
@@ -146,7 +147,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <?php if(isset($_SESSION['reset_link'])): ?>
             <div class="alert alert-info mb-3">
-                <strong>📋 Admin note:</strong> Since email sending is not set up yet,
+                <strong><i class="fa-solid fa-clipboard-list me-1"></i>Admin note:</strong> Since email sending is not set up yet,
                 manually send this link to
                 <strong><?php echo htmlspecialchars($_SESSION['reset_name']); ?></strong>
                 via WhatsApp or SMS:
@@ -161,12 +162,12 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ?>
             </div>
             <p style="font-size:12px;color:#718096;margin-top:8px;">
-                ⏰ This link expires in 1 hour.
+                <i class="fa-regular fa-clock me-1"></i>This link expires in 1 hour.
             </p>
             <?php endif; ?>
 
             <div class="back-link" style="margin-top:16px;">
-                <a href="login.php">← Back to Login</a>
+                <a href="login.php"><i class="fa-solid fa-arrow-left me-1"></i>Back to Login</a>
             </div>
 
         <?php else: ?>
@@ -176,7 +177,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <?php if($error): ?>
             <div class="alert alert-danger mb-3">
-                ❌ <?php echo htmlspecialchars($error); ?>
+                <i class="fa-solid fa-circle-xmark me-1"></i><?php echo htmlspecialchars($error); ?>
             </div>
             <?php endif; ?>
 
@@ -188,7 +189,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
                            required autofocus>
                 </div>
                 <button type="submit" class="btn-submit">
-                    🔑 Generate Reset Link
+                    <i class="fa-solid fa-key me-1"></i>Generate Reset Link
                 </button>
             </form>
 

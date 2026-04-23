@@ -89,9 +89,9 @@ include 'header.php';
                 </div>
                 <div class="export-button-group">
                     <a href="pdf_export.php?action=finance&year=<?php echo $filter_year; ?>" class="btn btn-export" target="_blank">
-                        <span class="btn-export-icon">💾</span> Export PDF
+                        <span class="btn-export-icon"><i class="fa-solid fa-file-pdf"></i></span> Export PDF
                     </a>
-                    <a href="service_finance.php" class="btn btn-outline-warning">← Record Finance</a>
+                    <a href="service_finance.php" class="btn btn-outline-warning"><i class="fa-solid fa-arrow-left me-1"></i>Record Finance</a>
                 </div>
             </div>
         </div>
@@ -124,25 +124,25 @@ include 'header.php';
 
 <div class="stat-row mb-4">
     <div class="stat-card navy">
-        <div class="stat-icon">💰</div>
+        <div class="stat-icon"><i class="fa-solid fa-sack-dollar"></i></div>
         <h6 class="stat-label">Grand Total</h6>
         <h3 class="stat-value">GHS <?php echo number_format($grand_total, 2); ?></h3>
     </div>
 
     <div class="stat-card navy">
-        <div class="stat-icon">🙏</div>
+        <div class="stat-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
         <h6 class="stat-label">Total Tithe</h6>
         <h3 class="stat-value">GHS <?php echo number_format($total_tithe, 2); ?></h3>
     </div>
 
     <div class="stat-card navy">
-        <div class="stat-icon">🎁</div>
+        <div class="stat-icon"><i class="fa-solid fa-gift"></i></div>
         <h6 class="stat-label">Total Offering</h6>
         <h3 class="stat-value">GHS <?php echo number_format($total_offering, 2); ?></h3>
     </div>
 
     <div class="stat-card navy">
-        <div class="stat-icon">✨</div>
+        <div class="stat-icon"><i class="fa-solid fa-star"></i></div>
         <h6 class="stat-label">Total Special Seed</h6>
         <h3 class="stat-value">GHS <?php echo number_format($total_special, 2); ?></h3>
     </div>
@@ -150,7 +150,7 @@ include 'header.php';
 
 <div class="card shadow-sm border-0 mb-4" style="border-radius:14px;">
     <div class="card-body p-4">
-        <h5 class="mb-3" style="color:#1B2A4A;">📅 Monthly Breakdown — <?php echo $filter_year; ?></h5>
+        <h5 class="mb-3" style="color:#1B2A4A;"><i class="fa-regular fa-calendar me-1"></i>Monthly Breakdown — <?php echo $filter_year; ?></h5>
         <?php if($monthly->num_rows > 0): ?>
         <div class="table-responsive">
             <table class="table table-striped table-bordered table-hover">
@@ -195,13 +195,13 @@ include 'header.php';
 
 <div class="card shadow-sm border-0" style="border-radius:14px;">
     <div class="card-body p-4">
-        <h5 class="mb-3" style="color:#1B2A4A;">📋 All Service Records — <?php echo $filter_year; ?></h5>
+        <h5 class="mb-3" style="color:#1B2A4A;"><i class="fa-solid fa-clipboard-list me-1"></i>All Service Records — <?php echo $filter_year; ?></h5>
         <div class="mb-3">
             <input type="text" id="financeSearch" class="form-control"
-                   placeholder="🔎 Search by service name...">
+                   placeholder="Search by service name...">
         </div>
         <div id="notFoundMsg" class="alert alert-warning" style="display:none;">
-            😕 No records found matching your search.
+            <i class="fa-solid fa-circle-exclamation me-1"></i>No records found matching your search.
         </div>
         <div class="table-responsive">
             <table class="table table-striped table-bordered table-hover" id="financeTable">

@@ -85,15 +85,15 @@ include 'header.php';
 </div>
 
 <!-- This Month Stats -->
-<h5 class="mb-3" style="color:#1B2A4A;">📅 <?php echo date('F Y'); ?> Overview</h5>
+<h5 class="mb-3" style="color:#1B2A4A;"><i class="fa-regular fa-calendar me-1"></i><?php echo date('F Y'); ?> Overview</h5>
 <div class="row g-3 mb-4">
 
     <div class="col-md-3">
         <div class="card border-0 text-center p-3"
              style="background:linear-gradient(135deg,#1B2A4A,#243860);
                     border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;">📋</div>
-            <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;
+            <div style="font-size:2rem;color:#ffffff;"><i class="fa-solid fa-clipboard-check"></i></div>
+            <h6 style="color:#ffffff;font-size:13px;text-transform:uppercase;
                        letter-spacing:0.5px;margin:6px 0 4px;">Attendance This Month</h6>
             <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;
                        font-weight:700;font-size:28px;margin:0;">
@@ -109,8 +109,8 @@ include 'header.php';
         <div class="card border-0 text-center p-3"
              style="background:linear-gradient(135deg,#1B2A4A,#243860);
                     border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;">⛪</div>
-            <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;
+            <div style="font-size:2rem;color:#ffffff;"><i class="fa-solid fa-church"></i></div>
+            <h6 style="color:#ffffff;font-size:13px;text-transform:uppercase;
                        letter-spacing:0.5px;margin:6px 0 4px;">Services This Month</h6>
             <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;
                        font-weight:700;font-size:28px;margin:0;">
@@ -124,8 +124,8 @@ include 'header.php';
         <div class="card border-0 text-center p-3"
              style="background:linear-gradient(135deg,#1B2A4A,#243860);
                     border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;">👥</div>
-            <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;
+            <div style="font-size:2rem;color:#ffffff;"><i class="fa-solid fa-users"></i></div>
+            <h6 style="color:#ffffff;font-size:13px;text-transform:uppercase;
                        letter-spacing:0.5px;margin:6px 0 4px;">Total Members</h6>
             <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;
                        font-weight:700;font-size:28px;margin:0;">
@@ -139,8 +139,8 @@ include 'header.php';
         <div class="card border-0 text-center p-3"
              style="background:linear-gradient(135deg,#1B2A4A,#243860);
                     border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;">📊</div>
-            <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;
+            <div style="font-size:2rem;color:#ffffff;"><i class="fa-solid fa-chart-column"></i></div>
+            <h6 style="color:#ffffff;font-size:13px;text-transform:uppercase;
                        letter-spacing:0.5px;margin:6px 0 4px;">All Time Attendance</h6>
             <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;
                        font-weight:700;font-size:28px;margin:0;">
@@ -159,9 +159,9 @@ include 'header.php';
         <div class="card shadow-sm border-0" style="border-radius:14px;">
             <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="mb-0" style="color:#1B2A4A;">📋 Recent Attendance</h5>
+                    <h5 class="mb-0" style="color:#1B2A4A;"><i class="fa-solid fa-clipboard-list me-1"></i>Recent Attendance</h5>
                     <a href="attendance_report.php"
-                       class="btn btn-outline-warning btn-sm">View All →</a>
+                       class="btn btn-outline-warning btn-sm">View All <i class="fa-solid fa-arrow-right ms-1"></i></a>
                 </div>
                 <?php if($recent_attendance->num_rows > 0): ?>
                 <div class="table-responsive">
@@ -197,7 +197,7 @@ include 'header.php';
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="mb-0" style="color:#1B2A4A;">👥 Recently Joined Members</h5>
                     <a href="members.php"
-                       class="btn btn-outline-warning btn-sm">View All →</a>
+                       class="btn btn-outline-warning btn-sm">View All <i class="fa-solid fa-arrow-right ms-1"></i></a>
                 </div>
                 <?php if($recent_members->num_rows > 0): ?>
                 <div class="table-responsive">
@@ -233,8 +233,8 @@ include 'header.php';
 <div class="card shadow-sm border-0 mb-4" style="border-radius:14px;">
     <div class="card-body p-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="mb-0" style="color:#1B2A4A;">⛪ Upcoming Services</h5>
-            <a href="services.php" class="btn btn-outline-warning btn-sm">View All →</a>
+            <h5 class="mb-0" style="color:#1B2A4A;"><i class="fa-solid fa-church me-1"></i>Upcoming Services</h5>
+            <a href="services.php" class="btn btn-outline-warning btn-sm">View All <i class="fa-solid fa-arrow-right ms-1"></i></a>
         </div>
         <?php if($upcoming->num_rows > 0): ?>
         <div class="row g-3">
@@ -263,7 +263,7 @@ include 'header.php';
                         </div>
                         <?php if(!empty($s['location'])): ?>
                         <div style="font-size:12px;color:#718096;">
-                            📍 <?php echo htmlspecialchars($s['location']); ?>
+                            <i class="fa-solid fa-location-dot me-1"></i><?php echo htmlspecialchars($s['location']); ?>
                         </div>
                         <?php endif; ?>
                     </div>
@@ -280,23 +280,23 @@ include 'header.php';
 <!-- Quick Actions -->
 <div class="card shadow-sm border-0 mb-4" style="border-radius:14px;">
     <div class="card-body p-4">
-        <h5 class="mb-3" style="color:#1B2A4A;">⚡ Quick Actions</h5>
+        <h5 class="mb-3" style="color:#1B2A4A;"><i class="fa-solid fa-bolt me-1"></i>Quick Actions</h5>
         <div class="row g-3">
             <div class="col-md-3">
                 <a href="services.php"
-                   class="btn btn-outline-warning w-100">⛪ View Services</a>
+                   class="btn btn-outline-warning w-100"><i class="fa-solid fa-church me-1"></i>View Services</a>
             </div>
             <div class="col-md-3">
                 <a href="attendance.php"
-                   class="btn btn-outline-warning w-100">📋 Mark Attendance</a>
+                   class="btn btn-outline-warning w-100"><i class="fa-solid fa-clipboard-check me-1"></i>Mark Attendance</a>
             </div>
             <div class="col-md-3">
                 <a href="generate_qr.php"
-                   class="btn btn-outline-warning w-100">🔲 Generate QR</a>
+                   class="btn btn-outline-warning w-100"><i class="fa-solid fa-qrcode me-1"></i>Generate QR</a>
             </div>
             <div class="col-md-3">
                 <a href="members.php"
-                   class="btn btn-outline-warning w-100">👥 View Members</a>
+                   class="btn btn-outline-warning w-100"><i class="fa-solid fa-users me-1"></i>View Members</a>
             </div>
         </div>
     </div>
@@ -306,9 +306,9 @@ include 'header.php';
 <div class="card shadow-sm border-0 mb-4" style="border-radius:14px;">
     <div class="card-body p-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="mb-0" style="color:#1B2A4A;">📢 Latest Announcements</h5>
+            <h5 class="mb-0" style="color:#1B2A4A;"><i class="fa-solid fa-bullhorn me-1"></i>Latest Announcements</h5>
             <a href="announcements.php"
-               class="btn btn-outline-warning btn-sm">View All →</a>
+               class="btn btn-outline-warning btn-sm">View All <i class="fa-solid fa-arrow-right ms-1"></i></a>
         </div>
         <?php if($latest_ann->num_rows > 0): ?>
             <?php while($ann = $latest_ann->fetch_assoc()): ?>
@@ -317,8 +317,8 @@ include 'header.php';
                     <?php echo htmlspecialchars($ann['title']); ?>
                 </div>
                 <div class="text-muted" style="font-size:12px;">
-                    📅 <?php echo date('F d, Y', strtotime($ann['created_at'])); ?>
-                    · 👤 <?php echo htmlspecialchars($ann['posted_by_name']); ?>
+                    <i class="fa-regular fa-calendar me-1"></i><?php echo date('F d, Y', strtotime($ann['created_at'])); ?>
+                    · <i class="fa-solid fa-user me-1"></i><?php echo htmlspecialchars($ann['posted_by_name']); ?>
                 </div>
                 <div style="font-size:14px;margin-top:4px;color:#4A5568;">
                     <?php 

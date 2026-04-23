@@ -71,6 +71,7 @@ if(isset($_POST['scan']) && $member_id){
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mark Attendance — CMCS</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <!-- QR Scanner Library -->
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
     <style>
@@ -278,7 +279,7 @@ if(isset($_POST['scan']) && $member_id){
 <?php if($success): ?>
 <!-- Success State -->
 <div class="scan-card">
-    <div class="success-icon">✅</div>
+    <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
     <div class="success-title">You're In!</div>
     <div class="success-service">
         Marked present for<br>
@@ -287,13 +288,13 @@ if(isset($_POST['scan']) && $member_id){
     <p style="font-size:13px; color:rgba(255,255,255,0.5); margin-bottom:24px;">
         <?php echo date('l, M d Y · h:i A'); ?>
     </p>
-    <a href="member_dashboard.php" class="btn-back">Go to Dashboard →</a>
+    <a href="member_dashboard.php" class="btn-back">Go to Dashboard <i class="fa-solid fa-arrow-right ms-1"></i></a>
 </div>
 
 <?php elseif($error): ?>
 <!-- Error State -->
 <div class="scan-card">
-    <div class="error-icon">❌</div>
+    <div class="error-icon"><i class="fa-solid fa-circle-xmark"></i></div>
     <div class="error-title">Could not mark attendance</div>
     <div class="error-msg"><?php echo $error; ?></div>
     <a href="scan.php" class="btn-back">Try Again</a>
@@ -302,7 +303,7 @@ if(isset($_POST['scan']) && $member_id){
 <?php else: ?>
 <!-- Scan Form -->
 <div class="scan-card">
-    <div class="church-icon">⛪</div>
+    <div class="church-icon"><i class="fa-solid fa-church"></i></div>
     <h1>Mark Attendance</h1>
     <p class="subtitle">Point your camera at the QR code</p>
     
@@ -323,12 +324,12 @@ if(isset($_POST['scan']) && $member_id){
                placeholder="Enter attendance token manually"
                required>
         <button type="submit" name="scan" class="btn-scan">
-            ✅ Mark Me Present
+            <i class="fa-solid fa-circle-check me-1"></i>Mark Me Present
         </button>
     </form>
 
     <div class="footer-links">
-        <a href="member_dashboard.php">← Back to Dashboard</a>
+        <a href="member_dashboard.php"><i class="fa-solid fa-arrow-left me-1"></i>Back to Dashboard</a>
         &nbsp;·&nbsp;
         <a href="logout.php">Logout</a>
     </div>
@@ -370,7 +371,7 @@ html5QrCode.start(
     // Camera not available — hide scanner, show manual only
     document.getElementById('qr-reader').style.display = 'none';
     document.querySelector('.scanning-indicator').innerHTML =
-        '📱 Camera not available — please enter token manually';
+        'Camera not available — please enter token manually';
 });
 </script>
 <?php endif; ?>

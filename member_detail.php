@@ -177,7 +177,7 @@ include 'header.php';
                     <?php echo htmlspecialchars($member['email']); ?>
                 </p>
             </div>
-            <a href="members.php" class="btn btn-outline-warning">← Back to Members</a>
+            <a href="members.php" class="btn btn-outline-warning"><i class="fa-solid fa-arrow-left me-1"></i>Back to Members</a>
         </div>
     </div>
 </div>
@@ -185,7 +185,7 @@ include 'header.php';
 <!-- Flash Success -->
 <?php if(isset($_SESSION['flash'])): ?>
 <div class="alert alert-success alert-dismissible mb-4">
-    ✅ <?php echo htmlspecialchars($_SESSION['flash']); unset($_SESSION['flash']); ?>
+    <i class="fa-solid fa-circle-check me-1"></i><?php echo htmlspecialchars($_SESSION['flash']); unset($_SESSION['flash']); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
@@ -193,7 +193,7 @@ include 'header.php';
 <!-- Flash Error -->
 <?php if(isset($_SESSION['flash_error'])): ?>
 <div class="alert alert-danger alert-dismissible mb-4">
-    ❌ <?php echo htmlspecialchars($_SESSION['flash_error']); unset($_SESSION['flash_error']); ?>
+    <i class="fa-solid fa-circle-xmark me-1"></i><?php echo htmlspecialchars($_SESSION['flash_error']); unset($_SESSION['flash_error']); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
@@ -201,7 +201,7 @@ include 'header.php';
 <!-- Inline Error -->
 <?php if($error): ?>
 <div class="alert alert-danger mb-4">
-    ❌ <?php echo htmlspecialchars($error); ?>
+    <i class="fa-solid fa-circle-xmark me-1"></i><?php echo htmlspecialchars($error); ?>
 </div>
 <?php endif; ?>
 
@@ -210,7 +210,7 @@ include 'header.php';
     <div class="col-md-4">
         <div class="card shadow-sm border-0 text-center p-3"
              style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);color:#fff;">
-            <div class="fs-2">📋</div>
+            <div class="fs-2"><i class="fa-solid fa-clipboard-check"></i></div>
             <h6 style="color:#C9A84C;">Attendance</h6>
             <h2 class="fw-bold"><?php echo $attendance_count; ?></h2>
         </div>
@@ -218,7 +218,7 @@ include 'header.php';
     <div class="col-md-4">
         <div class="card shadow-sm border-0 text-center p-3"
              style="border-radius:14px;background:linear-gradient(135deg,#C9A84C,#B8962E);color:#1B2A4A;">
-            <div class="fs-2">💰</div>
+            <div class="fs-2"><i class="fa-solid fa-hand-holding-dollar"></i></div>
             <h6>Contributions</h6>
             <h2 class="fw-bold"><?php echo $contrib_count; ?></h2>
         </div>
@@ -226,7 +226,7 @@ include 'header.php';
     <div class="col-md-4">
         <div class="card shadow-sm border-0 text-center p-3"
              style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);color:#fff;">
-            <div class="fs-2">🏦</div>
+            <div class="fs-2"><i class="fa-solid fa-building-columns"></i></div>
             <h6 style="color:#C9A84C;">Total Contributed</h6>
             <h2 class="fw-bold">GHS <?php echo number_format($contrib_total, 2); ?></h2>
         </div>
@@ -274,7 +274,7 @@ include 'header.php';
         <!-- Edit Form -->
         <div class="card shadow-sm border-0" style="border-radius:14px;">
             <div class="card-body p-4">
-                <h5 class="mb-3" style="color:#1B2A4A;">✏️ Edit Info</h5>
+                <h5 class="mb-3" style="color:#1B2A4A;"><i class="fa-solid fa-pen-to-square me-1"></i>Edit Info</h5>
                 <form method="POST" autocomplete="off">
                     <div class="mb-3">
                         <label class="form-label">Full Name <span style="color:#C0392B;">*</span></label>
@@ -314,7 +314,7 @@ include 'header.php';
                     </div>
                     <button type="submit" name="update_member"
                             class="btn btn-warning w-100" style="font-weight:600;">
-                        💾 Save Changes
+                        <i class="fa-solid fa-floppy-disk me-1"></i>Save Changes
                     </button>
                 </form>
             </div>
@@ -329,7 +329,7 @@ include 'header.php';
         <!-- Reset Password -->
         <div class="card shadow-sm border-0 mb-4" style="border-radius:14px;">
             <div class="card-body p-4">
-                <h5 class="mb-1" style="color:#1B2A4A;">🔑 Reset Password</h5>
+                <h5 class="mb-1" style="color:#1B2A4A;"><i class="fa-solid fa-key me-1"></i>Reset Password</h5>
                 <p class="text-muted mb-3" style="font-size:13px;">
                     Set a new login password for this member.
                 </p>
@@ -345,7 +345,7 @@ include 'header.php';
                     </div>
                     <button type="submit" name="reset_password"
                             class="btn btn-warning w-100" style="font-weight:600;">
-                        🔑 Reset Password
+                        <i class="fa-solid fa-key me-1"></i>Reset Password
                     </button>
                 </form>
             </div>
@@ -354,7 +354,7 @@ include 'header.php';
         <!-- Change Role -->
         <div class="card shadow-sm border-0 mb-4" style="border-radius:14px;">
             <div class="card-body p-4">
-                <h5 class="mb-1" style="color:#1B2A4A;">👤 Change Role</h5>
+                <h5 class="mb-1" style="color:#1B2A4A;"><i class="fa-solid fa-user-gear me-1"></i>Change Role</h5>
                 <p class="text-muted mb-3" style="font-size:13px;">
                     Current role:
                     <?php
@@ -395,7 +395,7 @@ include 'header.php';
                     </div>
                     <button type="submit" name="change_role"
                             class="btn btn-warning w-100" style="font-weight:600;">
-                        👤 Change Role
+                        <i class="fa-solid fa-user-gear me-1"></i>Change Role
                     </button>
                 </form>
             </div>
@@ -414,7 +414,7 @@ include 'header.php';
                       onsubmit="return confirm('Delete <?php echo htmlspecialchars($member['full_name'], ENT_QUOTES); ?>? This cannot be undone.')">
                     <input type="hidden" name="id" value="<?php echo $member_id; ?>">
                     <button type="submit" class="btn btn-danger w-100" style="font-weight:600;">
-                        🗑️ Delete Member
+                        <i class="fa-solid fa-trash me-1"></i>Delete Member
                     </button>
                 </form>
             </div>

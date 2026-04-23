@@ -17,16 +17,16 @@ include 'header.php';
         <div class="p-4 bg-light rounded shadow-sm">
             <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
                 <div>
-                    <h1 class="display-5 mb-0">👥 Members</h1>
+                    <h1 class="display-5 mb-0"><i class="fa-solid fa-users me-2"></i>Members</h1>
                     <p class="lead mb-0">All registered church members.</p>
                 </div>
                 <div class="export-button-group">
                     <a href="pdf_export.php?action=members" class="btn btn-export" target="_blank">
-                        <span class="btn-export-icon">📄</span> Export PDF
+                        <span class="btn-export-icon"><i class="fa-solid fa-file-pdf"></i></span> Export PDF
                     </a>
                     <?php if($_SESSION['role'] == 'admin'): ?>
                     <a href="add_member.php" class="btn btn-warning" style="font-weight:600;">
-                        ➕ Add Member
+                        <i class="fa-solid fa-user-plus me-1"></i>Add Member
                     </a>
                     <?php endif; ?>
                 </div>
@@ -37,7 +37,7 @@ include 'header.php';
 
 <?php if(isset($_SESSION['flash'])): ?>
 <div class="alert alert-success alert-dismissible mb-4" id="flashMsg">
-    ✅ <?php echo htmlspecialchars($_SESSION['flash']); ?>
+    <i class="fa-solid fa-circle-check me-1"></i><?php echo htmlspecialchars($_SESSION['flash']); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php unset($_SESSION['flash']); ?>
@@ -45,7 +45,7 @@ include 'header.php';
 
 <?php if(isset($_SESSION['flash_error'])): ?>
 <div class="alert alert-danger alert-dismissible mb-4">
-    ❌ <?php echo htmlspecialchars($_SESSION['flash_error']); ?>
+    <i class="fa-solid fa-circle-xmark me-1"></i><?php echo htmlspecialchars($_SESSION['flash_error']); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php unset($_SESSION['flash_error']); ?>
@@ -53,13 +53,13 @@ include 'header.php';
 
 <div class="mb-3">
     <input type="text" id="memberSearch" class="form-control"
-           placeholder="🔎 Search members by name, department, phone...">
+           placeholder="Search members by name, department, phone...">
 </div>
 
 <div id="notFoundMsg" class="alert alert-warning" style="display:none;">
     No member found matching your search.
     <?php if($_SESSION['role'] == 'admin'): ?>
-    <a href="add_member.php" class="alert-link">Add them here →</a>
+    <a href="add_member.php" class="alert-link">Add them here <i class="fa-solid fa-arrow-right ms-1"></i></a>
     <?php endif; ?>
 </div>
 
@@ -89,27 +89,27 @@ include 'header.php';
                             <a href="member_detail.php?id=<?php echo $member['id']; ?>"
                                class="btn btn-sm"
                                style="background:#1B2A4A;color:#fff;font-size:12px;">
-                                👁 View
+                                <i class="fa-solid fa-eye me-1"></i>View
                             </a>
 
                             <?php if($_SESSION['role'] == 'admin'): ?>
                             <a href="edit_member.php?id=<?php echo $member['id']; ?>"
                                class="btn btn-sm btn-warning"
                                style="font-size:12px;">
-                                ✏️ Edit
+                                <i class="fa-solid fa-pen-to-square me-1"></i>Edit
                             </a>
 
                             <button class="btn btn-sm btn-info text-white"
                                     style="font-size:12px;"
                                     onclick="openReset('<?php echo htmlspecialchars($member['email'] ?? '', ENT_QUOTES); ?>', '<?php echo htmlspecialchars($member['full_name'] ?? '', ENT_QUOTES); ?>')">
-                                🔑 Reset
+                                <i class="fa-solid fa-key me-1"></i>Reset
                             </button>
 
                             <form method="POST" action="delete_member.php"
                                   onsubmit="return confirm('Delete <?php echo htmlspecialchars($member['full_name'] ?? '', ENT_QUOTES); ?>? This cannot be undone.')">
                                 <input type="hidden" name="id" value="<?php echo $member['id']; ?>">
                                 <button type="submit" class="btn btn-sm btn-danger" style="font-size:12px;">
-                                    🗑 Delete
+                                    <i class="fa-solid fa-trash me-1"></i>Delete
                                 </button>
                             </form>
                             <?php endif; ?>

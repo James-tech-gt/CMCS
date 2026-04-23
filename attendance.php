@@ -90,14 +90,14 @@ include 'header.php';
 <!-- Flash Message -->
 <?php if(isset($_SESSION['flash'])): ?>
 <div class="alert alert-success alert-dismissible">
-    ✅ <?php echo $_SESSION['flash']; unset($_SESSION['flash']); ?>
+    <i class="fa-solid fa-circle-check me-1"></i><?php echo $_SESSION['flash']; unset($_SESSION['flash']); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
 
 <?php if($error): ?>
 <div class="alert alert-danger alert-dismissible">
-    ❌ <?php echo $error; ?>
+    <i class="fa-solid fa-circle-xmark me-1"></i><?php echo $error; ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
@@ -132,7 +132,7 @@ include 'header.php';
             <!-- QR Scan Summary -->
             <div class="alert alert-info p-3 mb-3">
                 <div class="d-flex align-items-center gap-3">
-                    <div style="font-size:24px;">📱</div>
+                    <div style="font-size:24px;"><i class="fa-solid fa-mobile-screen-button"></i></div>
                     <div>
                         <strong><?php echo $qr_scanned_count; ?> member(s)</strong> already marked present via QR scan.
                         <br><small class="text-muted">Their status is locked — you can still update others below.</small>

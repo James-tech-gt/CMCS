@@ -98,10 +98,10 @@ include 'header.php';
                     <p class="lead mb-0">Monthly tithe summary and member payment status.</p>
                 </div>
                 <div class="export-button-group">
-                    <a href="pdf_export.php?action=tithe" class="btn btn-export" target="_blank">
-                        <span class="btn-export-icon">⛪</span> Export PDF
+                    <a href="pdf_export.php?action=tithe&month=<?php echo urlencode($filter_month); ?>" class="btn btn-export" target="_blank">
+                        <span class="btn-export-icon"><i class="fa-solid fa-file-pdf"></i></span> Export PDF
                     </a>
-                    <a href="tithes.php" class="btn btn-outline-warning">← Back to Tithes</a>
+                    <a href="tithes.php" class="btn btn-outline-warning"><i class="fa-solid fa-arrow-left me-1"></i>Back to Tithes</a>
                 </div>
             </div>
         </div>
@@ -124,25 +124,25 @@ include 'header.php';
 <!-- Stats Row -->
 <div class="stat-row mb-4">
     <div class="stat-card navy">
-        <div class="stat-icon">🏦</div>
+        <div class="stat-icon"><i class="fa-solid fa-building-columns"></i></div>
         <h6 class="stat-label">Total This Month</h6>
         <h3 class="stat-value">GHS <?php echo number_format($month_total, 2); ?></h3>
     </div>
 
     <div class="stat-card navy">
-        <div class="stat-icon">📅</div>
+        <div class="stat-icon"><i class="fa-regular fa-calendar"></i></div>
         <h6 class="stat-label">Total This Year</h6>
         <h3 class="stat-value">GHS <?php echo number_format($year_total, 2); ?></h3>
     </div>
 
     <div class="stat-card navy">
-        <div class="stat-icon">✅</div>
+        <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
         <h6 class="stat-label">Members Paid</h6>
         <h3 class="stat-value"><?php echo $month_payers; ?></h3>
     </div>
 
     <div class="stat-card navy">
-        <div class="stat-icon">❌</div>
+        <div class="stat-icon"><i class="fa-solid fa-circle-xmark"></i></div>
         <h6 class="stat-label">Not Paid Yet</h6>
         <h3 class="stat-value"><?php echo $not_paid; ?></h3>
     </div>
@@ -154,7 +154,7 @@ include 'header.php';
     <div class="col-md-6">
         <div class="card shadow-sm border-0" style="border-radius:14px;">
             <div class="card-body p-4">
-                <h5 class="mb-3" style="color:#1B2A4A;">✅ Members Who Paid</h5>
+                <h5 class="mb-3" style="color:#1B2A4A;"><i class="fa-solid fa-circle-check me-1"></i>Members Who Paid</h5>
                 <?php if($paid_members->num_rows > 0): ?>
                 <div class="table-responsive">
                     <table class="table table-striped table-hover mb-0">
@@ -163,7 +163,7 @@ include 'header.php';
                                 <th>Name</th>
                                 <th>Department</th>
                                 <th>Amount</th>
-                                <th>Method</th>
+                                <th><i class="fa-solid fa-wallet me-1"></i>Method</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -173,10 +173,15 @@ include 'header.php';
                                 <td><?php echo htmlspecialchars($p['department'] ?? '—'); ?></td>
                                 <td>GHS <?php echo number_format($p['total_paid'], 2); ?></td>
                                 <td>
-                                    <?php
-                                    $icons = ['cash'=>'💵 Cash','mobile_money'=>'📱 Momo','cheque'=>'🏦 Cheque'];
-                                    echo $icons[$p['payment_method']] ?? htmlspecialchars($p['payment_method']);
-                                    ?>
+                                    <?php if($p['payment_method'] === 'cash'): ?>
+                                        <i class="fa-solid fa-money-bill me-1"></i>Cash
+                                    <?php elseif($p['payment_method'] === 'mobile_money'): ?>
+                                        <i class="fa-solid fa-mobile-screen me-1"></i>Momo
+                                    <?php elseif($p['payment_method'] === 'cheque'): ?>
+                                        <i class="fa-solid fa-money-check-dollar me-1"></i>Cheque
+                                    <?php else: ?>
+                                        <i class="fa-solid fa-wallet me-1"></i><?php echo htmlspecialchars($p['payment_method']); ?>
+                                    <?php endif; ?>
                                 </td>
                             </tr>
                             <?php endwhile; ?>
@@ -194,7 +199,7 @@ include 'header.php';
     <div class="col-md-6">
         <div class="card shadow-sm border-0" style="border-radius:14px;">
             <div class="card-body p-4">
-                <h5 class="mb-3" style="color:#1B2A4A;">❌ Members Who Have Not Paid</h5>
+                <h5 class="mb-3" style="color:#1B2A4A;"><i class="fa-solid fa-circle-xmark me-1"></i>Members Who Have Not Paid</h5>
                 <?php if($not_paid_members->num_rows > 0): ?>
                 <div class="table-responsive">
                     <table class="table table-striped table-hover mb-0">
@@ -217,7 +222,7 @@ include 'header.php';
                     </table>
                 </div>
                 <?php else: ?>
-                <p class="text-success">🎉 All members have paid this month!</p>
+                <p class="text-success"><i class="fa-solid fa-party-horn me-1"></i>All members have paid this month!</p>
                 <?php endif; ?>
             </div>
         </div>

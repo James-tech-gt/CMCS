@@ -75,13 +75,13 @@ include 'header.php';
     <div class="col-12">
         <div class="p-4 bg-light rounded shadow-sm d-flex justify-content-between align-items-center">
             <div>
-                <h1 class="display-5 mb-1">📢 Announcements</h1>
+                <h1 class="display-5 mb-1"><i class="fa-solid fa-bullhorn me-2"></i>Announcements</h1>
                 <p class="lead mb-0">Church-wide notices and updates.</p>
             </div>
             <?php if($can_manage): ?>
             <button class="btn btn-warning" style="font-weight:600;"
                     data-bs-toggle="modal" data-bs-target="#createModal">
-                ➕ New Announcement
+                <i class="fa-solid fa-plus me-1"></i>New Announcement
             </button>
             <?php endif; ?>
         </div>
@@ -99,9 +99,9 @@ include 'header.php';
                         <?php echo htmlspecialchars($ann['title']); ?>
                     </h5>
                     <p class="text-muted mb-2" style="font-size:13px;">
-                        📅 <?php echo date('F d, Y · h:i A', strtotime($ann['created_at'])); ?>
+                        <i class="fa-regular fa-calendar me-1"></i><?php echo date('F d, Y · h:i A', strtotime($ann['created_at'])); ?>
                         &nbsp;·&nbsp;
-                        👤 <?php echo htmlspecialchars($ann['full_name']); ?>
+                        <i class="fa-solid fa-user me-1"></i><?php echo htmlspecialchars($ann['full_name']); ?>
                     </p>
                     <p class="mb-0" style="color:#4A5568;">
                         <?php echo nl2br(htmlspecialchars($ann['body'])); ?>

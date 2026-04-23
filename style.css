@@ -174,6 +174,18 @@ small, .form-text { color: #718096; }
 .card.shadow-sm p { color: #4A5568 !important; }
 .card.shadow-sm label { color: #2D3748 !important; }
 
+/* Treasurer stat cards need explicit white text to override shared card rules */
+.card.treasurer-stat-card .fs-2,
+.card.treasurer-stat-card h3,
+.card.treasurer-stat-card h6,
+.card.treasurer-stat-card small {
+    color: #ffffff !important;
+}
+
+.card.treasurer-stat-card small {
+    color: rgba(255, 255, 255, 0.82) !important;
+}
+
 /* ============================================================
    STAT CARDS — NAVY (operational: members, services, attendance)
    ============================================================ */
@@ -847,10 +859,25 @@ footer.bg-dark span {
 .stat-card.navy .stat-icon {
     font-size: 2rem;
     margin-bottom: 0.5rem;
+    color: #ffffff;
+}
+
+.stat-icon .fa-solid,
+.stat-icon .fa-regular,
+.card h5 .fa-solid,
+.card h5 .fa-regular,
+.table th .fa-solid,
+.table th .fa-regular,
+.table td .fa-solid,
+.table td .fa-regular {
+    display: inline-block;
+    line-height: 1;
+    color: inherit;
+    vertical-align: middle;
 }
 
 .stat-card.navy .stat-label {
-    color: #C9A84C;
+    color: #ffffff;
     font-size: 12px;
     font-weight: 600;
     text-transform: uppercase;
@@ -868,7 +895,7 @@ footer.bg-dark span {
 }
 
 .stat-card.navy .stat-subtext {
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(255, 255, 255, 0.82);
     font-size: 12px;
     margin-top: 0.25rem;
 }
