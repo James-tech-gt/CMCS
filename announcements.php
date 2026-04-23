@@ -75,13 +75,13 @@ include 'header.php';
     <div class="col-12">
         <div class="p-4 bg-light rounded shadow-sm d-flex justify-content-between align-items-center">
             <div>
-                <h1 class="display-5 mb-1 icon-label"><?php echo cmcs_icon('announcement'); ?><span>Announcements</span></h1>
+                <h1 class="display-5 mb-1">📢 Announcements</h1>
                 <p class="lead mb-0">Church-wide notices and updates.</p>
             </div>
             <?php if($can_manage): ?>
             <button class="btn btn-warning" style="font-weight:600;"
                     data-bs-toggle="modal" data-bs-target="#createModal">
-                <?php echo cmcs_icon('plus-circle'); ?> New Announcement
+                ➕ New Announcement
             </button>
             <?php endif; ?>
         </div>
@@ -99,9 +99,9 @@ include 'header.php';
                         <?php echo htmlspecialchars($ann['title']); ?>
                     </h5>
                     <p class="text-muted mb-2" style="font-size:13px;">
-                        <?php echo cmcs_icon('calendar'); ?> <?php echo date('F d, Y · h:i A', strtotime($ann['created_at'])); ?>
+                        📅 <?php echo date('F d, Y · h:i A', strtotime($ann['created_at'])); ?>
                         &nbsp;·&nbsp;
-                        <?php echo cmcs_icon('user'); ?> <?php echo htmlspecialchars($ann['full_name']); ?>
+                        👤 <?php echo htmlspecialchars($ann['full_name']); ?>
                     </p>
                     <p class="mb-0" style="color:#4A5568;">
                         <?php echo nl2br(htmlspecialchars($ann['body'])); ?>
@@ -110,10 +110,10 @@ include 'header.php';
                 <?php if($can_manage): ?>
                 <div class="d-flex gap-2 ms-3">
                     <a href="announcements.php?edit=<?php echo $ann['id']; ?>"
-                       class="btn btn-outline-secondary btn-sm"><?php echo cmcs_icon('edit'); ?> Edit</a>
+                       class="btn btn-outline-secondary btn-sm">Edit</a>
                     <a href="announcements.php?delete=<?php echo $ann['id']; ?>"
                        class="btn btn-outline-danger btn-sm"
-                       onclick="return confirm('Delete this announcement?')"><?php echo cmcs_icon('delete'); ?> Delete</a>
+                       onclick="return confirm('Delete this announcement?')">Delete</a>
                 </div>
                 <?php endif; ?>
             </div>
@@ -134,7 +134,7 @@ include 'header.php';
     <div class="modal-dialog">
             <div class="modal-content" style="border-radius:14px;border-top:4px solid #C9A84C;">
             <div class="modal-header" style="background:#1B2A4A;">
-                <h5 class="modal-title icon-label" style="color:#C9A84C;"><?php echo cmcs_icon('announcement'); ?><span>New Announcement</span></h5>
+                <h5 class="modal-title" style="color:#C9A84C;">New Announcement</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <form method="POST" action="announcements.php">
@@ -169,7 +169,7 @@ include 'header.php';
     <div class="modal-dialog">
             <div class="modal-content" style="border-radius:14px;border-top:4px solid #C9A84C;">
             <div class="modal-header" style="background:#1B2A4A;">
-                <h5 class="modal-title icon-label" style="color:#C9A84C;"><?php echo cmcs_icon('edit'); ?><span>Edit Announcement</span></h5>
+                <h5 class="modal-title" style="color:#C9A84C;">Edit Announcement</h5>
                 <button type="button" class="btn-close btn-close-white"
                         data-bs-dismiss="modal"></button>
             </div>

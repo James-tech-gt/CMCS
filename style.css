@@ -921,7 +921,7 @@ footer.bg-dark span {
 
 .btn-sm {
     padding: 0.5rem 1rem !important;
-    min-height: 44px;
+    min-height: 40px;
     font-size: 13px;
 }
 
@@ -930,7 +930,7 @@ footer.bg-dark span {
     min-height: 48px;
     font-size: 16px;
 }
-
+nges 
 /* ============================================================
    PAGINATION STYLING
    ============================================================ */

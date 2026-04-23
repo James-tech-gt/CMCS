@@ -91,7 +91,7 @@ include 'header.php';
     <div class="col-12">
         <div class="p-4 bg-light rounded shadow-sm d-flex justify-content-between align-items-center">
             <div>
-                <h1 class="display-5 mb-1 icon-label"><?php echo cmcs_icon('user'); ?><span>My Profile</span></h1>
+                <h1 class="display-5 mb-1">👤 My Profile</h1>
                 <p class="lead mb-0">View and update your personal information.</p>
             </div>
         </div>
@@ -100,14 +100,14 @@ include 'header.php';
 
 <?php if($success): ?>
 <div class="alert alert-success alert-dismissible mb-4">
-    <?php echo cmcs_icon('check-circle'); ?> <?php echo htmlspecialchars($success); ?>
+    ✅ <?php echo htmlspecialchars($success); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
 
 <?php if($error): ?>
 <div class="alert alert-danger alert-dismissible mb-4">
-    <?php echo cmcs_icon('x-circle'); ?> <?php echo htmlspecialchars($error); ?>
+    ❌ <?php echo htmlspecialchars($error); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
@@ -220,7 +220,7 @@ include 'header.php';
                     </div>
                     <button type="submit" name="update_profile"
                             class="btn btn-warning w-100" style="font-weight:600;">
-                        <?php echo cmcs_icon('check-circle'); ?> Save Changes
+                        Save Changes
                     </button>
                 </form>
             </div>
@@ -231,7 +231,7 @@ include 'header.php';
     <div class="col-md-6">
         <div class="card shadow-sm border-0" style="border-radius:14px;">
             <div class="card-body p-4">
-                <h5 class="mb-3 icon-label" style="color:#1B2A4A;"><?php echo cmcs_icon('lock'); ?><span>Change Password</span></h5>
+                <h5 class="mb-3" style="color:#1B2A4A;">🔒 Change Password</h5>
                 <form method="POST" autocomplete="off">
                     <div class="mb-3">
                         <label class="form-label">Current Password</label>
@@ -251,7 +251,7 @@ include 'header.php';
                     </div>
                     <button type="submit" name="change_password"
                             class="btn btn-warning w-100" style="font-weight:600;">
-                        <?php echo cmcs_icon('key'); ?> Change Password
+                        Change Password
                     </button>
                 </form>
             </div>
@@ -259,7 +259,7 @@ include 'header.php';
 
         <div class="card shadow-sm border-0 mt-4" style="border-radius:14px;">
             <div class="card-body p-4">
-                <h5 class="mb-3 icon-label" style="color:#1B2A4A;"><?php echo cmcs_icon('shield-check'); ?><span>Security Tips</span></h5>
+                <h5 class="mb-3" style="color:#1B2A4A;">🛡️ Security Tips</h5>
                 <ul style="font-size:13px;color:#4A5568;padding-left:18px;margin:0;">
                     <li class="mb-2">Use at least 8 characters in your password</li>
                     <li class="mb-2">Mix uppercase, lowercase, numbers and symbols</li>

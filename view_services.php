@@ -15,7 +15,7 @@ include 'header.php';
 <div class="row mb-4">
     <div class="col-12">
         <div class="p-4 bg-light rounded shadow-sm">
-            <h1 class="display-5 text-primary mb-0 icon-label"><?php echo cmcs_icon('church'); ?><span>Church Services</span></h1>
+            <h1 class="display-5 text-primary mb-0">⛪ Church Services</h1>
             <p class="lead mb-0">All scheduled church services.</p>
         </div>
     </div>
@@ -24,7 +24,7 @@ include 'header.php';
 <!-- Upcoming Services -->
 <div class="card shadow-sm border-0 mb-4">
     <div class="card-body p-4">
-        <h5 class="mb-3 icon-label"><?php echo cmcs_icon('calendar'); ?><span>Upcoming Services</span></h5>
+        <h5 class="mb-3">📅 Upcoming Services</h5>
         <?php
         $upcoming = $conn->query("
             SELECT * FROM services
@@ -54,23 +54,23 @@ include 'header.php';
                                 </div>
                                 <?php
                                 if($s['service_type'] == 'Sunday')
-                                    echo '<span class="badge bg-success">' . cmcs_icon('sunrise') . ' Sunday</span>';
+                                    echo '<span class="badge bg-success">🌅 Sunday</span>';
                                 elseif($s['service_type'] == 'Midweek')
-                                    echo '<span class="badge bg-warning text-dark">' . cmcs_icon('book-open') . ' Midweek</span>';
+                                    echo '<span class="badge bg-warning text-dark">📖 Midweek</span>';
                                 elseif($s['service_type'] == 'Special')
-                                    echo '<span class="badge bg-danger">' . cmcs_icon('sparkles') . ' Special</span>';
+                                    echo '<span class="badge bg-danger">✨ Special</span>';
                                 ?>
                             </div>
                         </div>
                         <div style="font-size:13px;color:#6c757d;">
                             <?php if(!empty($s['service_time'])): ?>
-                            <?php echo cmcs_icon('clock'); ?> <?php echo date('h:i A', strtotime($s['service_time'])); ?><br>
+                            ⏰ <?php echo date('h:i A', strtotime($s['service_time'])); ?><br>
                             <?php endif; ?>
                             <?php if(!empty($s['location'])): ?>
-                            <?php echo cmcs_icon('map-pin'); ?> <?php echo htmlspecialchars($s['location']); ?><br>
+                            📍 <?php echo htmlspecialchars($s['location']); ?><br>
                             <?php endif; ?>
                             <?php if(!empty($s['description'])): ?>
-                            <?php echo cmcs_icon('file-text'); ?> <?php echo htmlspecialchars($s['description']); ?>
+                            📄 <?php echo htmlspecialchars($s['description']); ?>
                             <?php endif; ?>
                         </div>
                     </div>
@@ -87,7 +87,7 @@ include 'header.php';
 <!-- All Past Services -->
 <div class="card shadow-sm border-0">
     <div class="card-body p-4">
-        <h5 class="mb-3 icon-label"><?php echo cmcs_icon('attendance'); ?><span>Past Services</span></h5>
+        <h5 class="mb-3">📋 Past Services</h5>
         <?php
         $past = $conn->query("
             SELECT * FROM services

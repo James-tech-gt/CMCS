@@ -410,6 +410,7 @@ $total_badge = $upcoming_count + ($show_ann_badge ? $ann_count : 0);
 <!-- Top Bar -->
 <div class="top-bar">
     <button class="hamburger-btn"
+            aria-label="Toggle navigation menu"
             type="button"
             id="sidebarToggleBtn"
             onclick="toggleSidebar()">☰</button>
@@ -424,6 +425,7 @@ $total_badge = $upcoming_count + ($show_ann_badge ? $ann_count : 0);
         <!-- Bell -->
         <div class="dropdown flex-shrink-0">
             <button class="btn btn-sm btn-outline-light position-relative"
+                    aria-label="View notifications"
                     id="notificationBell"
                     data-bs-toggle="dropdown" aria-expanded="false">
                 🔔
@@ -505,53 +507,53 @@ $total_badge = $upcoming_count + ($show_ann_badge ? $ann_count : 0);
 
         <li class="nav-item">
             <a class="nav-link <?php echo in_array($current,$all_dashboards)?'active':''; ?>"
-               href="<?php echo $dashboard_page; ?>">📊 Dashboard</a>
+               href="<?php echo $dashboard_page; ?>"> Dashboard</a>
         </li>
 
         <?php if($role == 'admin'): ?>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='members.php'?'active':''; ?>" href="members.php">👥 Members</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='services.php'?'active':''; ?>" href="services.php">⛪ Services</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='scan.php'?'active':''; ?>" href="scan.php">📱 Scan Attendance</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='attendance.php'?'active':''; ?>" href="attendance.php">📋 Attendance</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='attendance_report.php'?'active':''; ?>" href="attendance_report.php">📈 Attendance Report</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='generate_qr.php'?'active':''; ?>" href="generate_qr.php">🔲 Generate QR</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='tithes.php'?'active':''; ?>" href="tithes.php">🙏 Tithes</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='tithe_report.php'?'active':''; ?>" href="tithe_report.php">📋 Tithe Report</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='service_finance.php'?'active':''; ?>" href="service_finance.php">💰 Service Finance</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='service_finance_report.php'?'active':''; ?>" href="service_finance_report.php">📊 Finance Report</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='fundraising.php'?'active':''; ?>" href="fundraising.php">🎉 Fundraising</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='fundraising_report.php'?'active':''; ?>" href="fundraising_report.php">📋 Fundraising Report</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='announcements.php'?'active':''; ?>" href="announcements.php">📢 Announcements</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='members.php'?'active':''; ?>" href="members.php"> Members</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='services.php'?'active':''; ?>" href="services.php"> Services</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='scan.php'?'active':''; ?>" href="scan.php"> Scan Attendance</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='attendance.php'?'active':''; ?>" href="attendance.php"> Attendance</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='attendance_report.php'?'active':''; ?>" href="attendance_report.php"> Attendance Report</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='generate_qr.php'?'active':''; ?>" href="generate_qr.php">Generate QR</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='tithes.php'?'active':''; ?>" href="tithes.php">Tithes</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='tithe_report.php'?'active':''; ?>" href="tithe_report.php"> Tithe Report</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='service_finance.php'?'active':''; ?>" href="service_finance.php"> Service Finance</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='service_finance_report.php'?'active':''; ?>" href="service_finance_report.php"> Finance Report</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='fundraising.php'?'active':''; ?>" href="fundraising.php"> Fundraising</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='fundraising_report.php'?'active':''; ?>" href="fundraising_report.php"> Fundraising Report</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='announcements.php'?'active':''; ?>" href="announcements.php">Announcements</a></li>
         <?php endif; ?>
 
         <?php if($role == 'treasurer'): ?>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='scan.php'?'active':''; ?>" href="scan.php">📱 Scan Attendance</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='service_finance.php'?'active':''; ?>" href="service_finance.php">💰 Service Finance</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='service_finance_report.php'?'active':''; ?>" href="service_finance_report.php">📊 Finance Report</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='fundraising.php'?'active':''; ?>" href="fundraising.php">🎉 Fundraising</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='fundraising_report.php'?'active':''; ?>" href="fundraising_report.php">📋 Fundraising Report</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='tithes.php'?'active':''; ?>" href="tithes.php">🙏 Tithes</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='tithe_report.php'?'active':''; ?>" href="tithe_report.php">📋 Tithe Report</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='view_services.php'?'active':''; ?>" href="view_services.php">⛪ Services</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='announcements.php'?'active':''; ?>" href="announcements.php">📢 Announcements</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='scan.php'?'active':''; ?>" href="scan.php">Scan Attendance</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='service_finance.php'?'active':''; ?>" href="service_finance.php">Service Finance</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='service_finance_report.php'?'active':''; ?>" href="service_finance_report.php">Finance Report</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='fundraising.php'?'active':''; ?>" href="fundraising.php"> Fundraising</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='fundraising_report.php'?'active':''; ?>" href="fundraising_report.php">Fundraising Report</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='tithes.php'?'active':''; ?>" href="tithes.php">Tithes</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='tithe_report.php'?'active':''; ?>" href="tithe_report.php">Tithe Report</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='view_services.php'?'active':''; ?>" href="view_services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='announcements.php'?'active':''; ?>" href="announcements.php"> Announcements</a></li>
         <?php endif; ?>
 
         <?php if($role == 'leader'): ?>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='scan.php'?'active':''; ?>" href="scan.php">📱 Scan Attendance</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='members.php'?'active':''; ?>" href="members.php">👥 Members</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='services.php'?'active':''; ?>" href="services.php">⛪ Services</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='attendance.php'?'active':''; ?>" href="attendance.php">📋 Attendance</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='attendance_report.php'?'active':''; ?>" href="attendance_report.php">📈 Attendance Report</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='generate_qr.php'?'active':''; ?>" href="generate_qr.php">🔲 Generate QR</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='tithe_report.php'?'active':''; ?>" href="tithe_report.php">📋 Tithe Report</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='fundraising.php'?'active':''; ?>" href="fundraising.php">💰 Church Giving</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='announcements.php'?'active':''; ?>" href="announcements.php">📢 Announcements</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='scan.php'?'active':''; ?>" href="scan.php">Scan Attendance</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='members.php'?'active':''; ?>" href="members.php">Members</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='services.php'?'active':''; ?>" href="services.php">Services</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='attendance.php'?'active':''; ?>" href="attendance.php">Attendance</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='attendance_report.php'?'active':''; ?>" href="attendance_report.php">Attendance Report</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='generate_qr.php'?'active':''; ?>" href="generate_qr.php">Generate QR</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='tithe_report.php'?'active':''; ?>" href="tithe_report.php">Tithe Report</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='fundraising.php'?'active':''; ?>" href="fundraising.php"> Church Giving</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='announcements.php'?'active':''; ?>" href="announcements.php">Announcements</a></li>
         <?php endif; ?>
 
         <?php if($role == 'member'): ?>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='scan.php'?'active':''; ?>" href="scan.php">📱 Scan Attendance</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='view_services.php'?'active':''; ?>" href="view_services.php">⛪ Services</a></li>
-        <li class="nav-item"><a class="nav-link <?php echo $current=='announcements.php'?'active':''; ?>" href="announcements.php">📢 Announcements</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='scan.php'?'active':''; ?>" href="scan.php"> Scan Attendance</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='view_services.php'?'active':''; ?>" href="view_services.php"> Services</a></li>
+        <li class="nav-item"><a class="nav-link <?php echo $current=='announcements.php'?'active':''; ?>" href="announcements.php">Announcements</a></li>
         <?php endif; ?>
 
         </ul>

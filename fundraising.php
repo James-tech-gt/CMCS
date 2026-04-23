@@ -134,14 +134,14 @@ include 'header.php';
 <!-- Flash Message -->
 <?php if(isset($_SESSION['flash'])): ?>
 <div class="alert alert-success alert-dismissible">
-    <?php echo cmcs_icon('check-circle'); ?> <?php echo $_SESSION['flash']; unset($_SESSION['flash']); ?>
+    ✅ <?php echo $_SESSION['flash']; unset($_SESSION['flash']); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
 
 <?php if($error): ?>
 <div class="alert alert-danger alert-dismissible">
-    <?php echo cmcs_icon('x-circle'); ?> <?php echo $error; ?>
+    ❌ <?php echo $error; ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
@@ -152,24 +152,27 @@ include 'header.php';
 <!-- Stat Cards -->
 <div class="row g-3 mb-4">
     <div class="col-md-4">
-        <div class="card border-0 text-center p-3" style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div class="fs-2"><?php echo cmcs_icon('money'); ?></div>
-            <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;"><?php echo $_SESSION['role'] == 'member' ? 'My Contributions' : 'Total Church Contributions'; ?></h6>
-            <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:24px;margin:0;">GHS <?php echo number_format($total_contrib_amount, 2); ?></h3>
+        <div class="card text-white bg-primary shadow-sm border-0 h-100">
+            <div class="card-body text-center">
+                <h6 class="text-uppercase mb-2" style="font-size:12px;opacity:0.8;"><?php echo $_SESSION['role'] == 'member' ? 'My Contributions' : 'Total Contributions'; ?></h6>
+                <h2 class="display-6 fw-bold mb-0">GHS <?php echo number_format($total_contrib_amount, 2); ?></h2>
+            </div>
         </div>
     </div>
     <div class="col-md-4">
-        <div class="card border-0 text-center p-3" style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div class="fs-2"><?php echo cmcs_icon('bank'); ?></div>
-            <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;"><?php echo $_SESSION['role'] == 'member' ? 'My Tithes Paid' : 'Total Church Tithes'; ?></h6>
-            <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:24px;margin:0;">GHS <?php echo number_format($total_tithe_amount, 2); ?></h3>
+        <div class="card text-white bg-success shadow-sm border-0 h-100">
+            <div class="card-body text-center">
+                <h6 class="text-uppercase mb-2" style="font-size:12px;opacity:0.8;"><?php echo $_SESSION['role'] == 'member' ? 'My Tithes Paid' : 'Total Church Tithes'; ?></h6>
+                <h2 class="display-6 fw-bold mb-0">GHS <?php echo number_format($total_tithe_amount, 2); ?></h2>
+            </div>
         </div>
     </div>
     <div class="col-md-4">
-        <div class="card border-0 text-center p-3" style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div class="fs-2"><?php echo cmcs_icon('bank'); ?></div>
-            <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">Total Given</h6>
-            <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:24px;margin:0;">GHS <?php echo number_format($total_contrib_amount + $total_tithe_amount, 2); ?></h3>
+        <div class="card text-white bg-warning shadow-sm border-0 h-100">
+            <div class="card-body text-center">
+                <h6 class="text-uppercase mb-2" style="font-size:12px;opacity:0.8;color:#1B2A4A;">Total Given</h6>
+                <h2 class="display-6 fw-bold mb-0" style="color:#1B2A4A;">GHS <?php echo number_format($total_contrib_amount + $total_tithe_amount, 2); ?></h2>
+            </div>
         </div>
     </div>
 </div>
@@ -180,9 +183,7 @@ include 'header.php';
     <div class="col-md-6">
         <div class="card shadow-sm border-0">
             <div class="card-body p-4">
-                <h5 class="mb-3">
-                    <?php echo cmcs_icon('money'); ?> <?php echo $_SESSION['role'] == 'member' ? 'My Contributions' : 'All Contributions'; ?>
-                </h5>
+                <h5 class="mb-3"><?php echo $_SESSION['role'] == 'member' ? 'My Contributions' : 'All Contributions'; ?></h5>
                 <?php if($contributions->num_rows > 0): ?>
                 <div class="table-responsive">
                     <table class="table table-striped table-hover mb-0">
@@ -212,7 +213,6 @@ include 'header.php';
                 </div>
                 <?php else: ?>
                 <div class="text-center py-4">
-                    <div style="font-size:36px; opacity:0.3;"><?php echo cmcs_icon('money'); ?></div>
                     <p class="text-muted mt-2">No contribution records yet.</p>
                     <?php if($_SESSION['role'] == 'member'): ?>
                     <small class="text-muted">Your contributions will appear here once recorded by the treasurer.</small>
@@ -227,9 +227,7 @@ include 'header.php';
     <div class="col-md-6">
         <div class="card shadow-sm border-0">
             <div class="card-body p-4">
-                <h5 class="mb-3">
-                    <?php echo cmcs_icon('bank'); ?> <?php echo $_SESSION['role'] == 'member' ? 'My Tithes' : 'All Tithes'; ?>
-                </h5>
+                <h5 class="mb-3"><?php echo $_SESSION['role'] == 'member' ? 'My Tithes' : 'All Tithes'; ?></h5>
                 <?php if($tithes_result->num_rows > 0): ?>
                 <div class="table-responsive">
                     <table class="table table-striped table-hover mb-0">
@@ -254,9 +252,9 @@ include 'header.php';
                                 <td>GHS <?php echo number_format($t['amount'], 2); ?></td>
                                 <td>
                                     <?php
-                                    if($t['payment_method'] == 'cash') echo cmcs_icon('money') . ' Cash';
-                                    elseif($t['payment_method'] == 'mobile_money') echo cmcs_icon('scan') . ' Momo';
-                                    else echo cmcs_icon('bank') . ' Cheque';
+                                    if($t['payment_method'] == 'cash') echo '💵 Cash';
+                                    elseif($t['payment_method'] == 'mobile_money') echo '📱 Momo';
+                                    else echo '🏦 Cheque';
                                     ?>
                                 </td>
                                 <td><?php echo date('M d, Y', strtotime($t['date_paid'])); ?></td>
@@ -267,7 +265,6 @@ include 'header.php';
                 </div>
                 <?php else: ?>
                 <div class="text-center py-4">
-                    <div style="font-size:36px; opacity:0.3;"><?php echo cmcs_icon('bank'); ?></div>
                     <p class="text-muted mt-2">No tithe records yet.</p>
                     <?php if($_SESSION['role'] == 'member'): ?>
                     <small class="text-muted">Your tithes will appear here once recorded by the treasurer.</small>
@@ -297,14 +294,10 @@ include 'header.php';
                         <div class="btn-group w-100" role="group">
                             <input type="radio" class="btn-check" name="contrib_type" id="contrib_named" 
                                    value="named" checked onchange="toggleMemberField()">
-                            <label class="btn btn-outline-primary" for="contrib_named">
-                                <?php echo cmcs_icon('user'); ?> Named Contributor
-                            </label>
+                            <label class="btn btn-outline-primary" for="contrib_named">👤 Named Contributor</label>
                             <input type="radio" class="btn-check" name="contrib_type" id="contrib_anon" 
                                    value="anonymous" onchange="toggleMemberField()">
-                            <label class="btn btn-outline-primary" for="contrib_anon">
-                                <?php echo cmcs_icon('lock'); ?> Anonymous Collection
-                            </label>
+                            <label class="btn btn-outline-primary" for="contrib_anon">🔒 Anonymous Collection</label>
                         </div>
                         <input type="hidden" name="is_anonymous" id="is_anonymous" value="0">
                     </div>
@@ -321,7 +314,7 @@ include 'header.php';
                         </div>
                         <div id="memberSelected" style="display:none; font-size:13px;"
                              class="text-success mt-1">
-                            <?php echo cmcs_icon('check-circle'); ?> <span id="memberSelectedName"></span>
+                            ✅ <span id="memberSelectedName"></span>
                             <a href="#" onclick="clearMember(event)"
                                class="ms-2 text-danger" style="font-size:12px;">Change</a>
                         </div>
@@ -359,7 +352,7 @@ include 'header.php';
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="mb-0">All Contributions</h5>
                     <a href="fundraising_report.php" class="btn btn-outline-primary btn-sm">
-                        <?php echo cmcs_icon('chart'); ?> View Report →
+                        📊 View Report →
                     </a>
                 </div>
 

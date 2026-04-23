@@ -228,7 +228,7 @@ include 'header.php';
 <!-- Monthly Breakdown -->
 <div class="card shadow-sm border-0" style="border-radius:14px;">
     <div class="card-body p-4">
-        <h5 class="mb-3" style="color:#1B2A4A;">📊 Monthly Breakdown — <?php echo $year; ?></h5>
+        <h5 class="mb-3" style="color:#1B2A4A;"> Monthly Breakdown — <?php echo $year; ?></h5>
         <?php if($monthly_breakdown->num_rows > 0): ?>
         <div class="table-responsive">
             <table class="table table-striped table-bordered table-hover">

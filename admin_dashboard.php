@@ -23,6 +23,8 @@ if (!isset($user)) {
 }
 ?>
 
+<div class="container-fluid">
+
 <div class="row mb-4">
     <div class="col-12">
         <div class="p-4 bg-light rounded shadow-sm">
@@ -34,41 +36,51 @@ if (!isset($user)) {
     </div>
 </div>
 
-<h5 class="mb-3 icon-label" style="color:#1B2A4A;"><?php echo cmcs_icon('chart'); ?><span>System Overview</span></h5>
-<div class="stat-row mb-4">
-    <div class="stat-card navy">
-        <div class="stat-icon"><?php echo cmcs_icon('users'); ?></div>
-        <h6 class="stat-label">Total Members</h6>
-        <h3 class="stat-value"><?php echo $total_members; ?></h3>
-        <small class="stat-subtext">registered members</small>
+<h5 class="mb-3" style="color:#1B2A4A;">System Overview</h5>
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
+            <div class="fs-2" style="color:#ffffff;">👥</div>
+            <h6 style="color:#C9A84C !important;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Total Members</h6>
+            <h3 style="color:#ffffff !important;font-weight:700;margin-bottom:0;"><?php echo $total_members; ?></h3>
+            <small style="color:rgba(255,255,255,0.65);">registered members</small>
+        </div>
     </div>
 
-    <div class="stat-card navy">
-        <div class="stat-icon"><?php echo cmcs_icon('church'); ?></div>
-        <h6 class="stat-label">Total Services</h6>
-        <h3 class="stat-value"><?php echo $total_services; ?></h3>
-        <small class="stat-subtext">services held</small>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
+            <div class="fs-2" style="color:#ffffff;">⛪</div>
+            <h6 style="color:#C9A84C !important;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Total Services</h6>
+            <h3 style="color:#ffffff !important;font-weight:700;margin-bottom:0;"><?php echo $total_services; ?></h3>
+            <small style="color:rgba(255,255,255,0.65);">services held</small>
+        </div>
     </div>
 
-    <div class="stat-card navy">
-        <div class="stat-icon"><?php echo cmcs_icon('attendance'); ?></div>
-        <h6 class="stat-label">Total Attendance</h6>
-        <h3 class="stat-value"><?php echo $total_attendance; ?></h3>
-        <small class="stat-subtext">total records</small>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
+            <div class="fs-2" style="color:#ffffff;">📋</div>
+            <h6 style="color:#C9A84C !important;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Total Attendance</h6>
+            <h3 style="color:#ffffff !important;font-weight:700;margin-bottom:0;"><?php echo $total_attendance; ?></h3>
+            <small style="color:rgba(255,255,255,0.65);">total records</small>
+        </div>
     </div>
 
-    <div class="stat-card navy">
-        <div class="stat-icon"><?php echo cmcs_icon('money'); ?></div>
-        <h6 class="stat-label">Fundraising</h6>
-        <h3 class="stat-value"><?php echo $total_fundraising; ?></h3>
-        <small class="stat-subtext">contributions</small>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
+            <div class="fs-2" style="color:#ffffff;">💰</div>
+            <h6 style="color:#C9A84C !important;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Fundraising</h6>
+            <h3 style="color:#ffffff !important;font-weight:700;margin-bottom:0;"><?php echo $total_fundraising; ?></h3>
+            <small style="color:rgba(255,255,255,0.65);">contributions</small>
+        </div>
+        </div>
     </div>
 </div>
 
 <div class="card shadow-sm border-0 mb-4" style="border-radius:14px;">
     <div class="card-body p-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="mb-0 icon-label" style="color:#1B2A4A;"><?php echo cmcs_icon('church'); ?><span>Upcoming Services</span></h5>
+    
+            <h5 class="mb-0" style="color:#1B2A4A;">Upcoming Services</h5>
             <a href="services.php" class="btn btn-outline-warning btn-sm">View All →</a>
         </div>
         <?php
@@ -82,20 +94,24 @@ if (!isset($user)) {
         <div class="row g-3">
             <?php while($s = $upcoming->fetch_assoc()): ?>
             <div class="col-md-4">
-                <div class="d-flex align-items-center gap-3 p-3 rounded" style="background:#F5F7FA;border:1px solid #E2E8F0;">
-                    <div class="text-center" style="min-width:45px;">
-                        <div style="font-size:11px;color:#718096;"><?php echo date('M', strtotime($s['service_date'])); ?></div>
-                        <div style="font-size:24px;font-weight:700;color:#C9A84C;line-height:1;"><?php echo date('d', strtotime($s['service_date'])); ?></div>
-                    </div>
-                    <div>
-                        <div style="font-size:14px;font-weight:600;color:#1B2A4A;"><?php echo htmlspecialchars($s['service_name']); ?></div>
-                        <div style="font-size:12px;color:#718096;">
-                            <?php echo date('l', strtotime($s['service_date'])); ?>
-                            <?php if(!empty($s['service_time'])): ?> · <?php echo date('h:i A', strtotime($s['service_time'])); ?><?php endif; ?>
+                <div class="card border-0 shadow-sm h-100" style="background:#F5F7FA; border:1px solid #E2E8F0 !important;">
+                    <div class="card-body p-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="text-center" style="min-width:45px;">
+                                <div style="font-size:11px;color:#718096;"><?php echo date('M', strtotime($s['service_date'])); ?></div>
+                                <div style="font-size:24px;font-weight:700;color:#C9A84C;line-height:1;"><?php echo date('d', strtotime($s['service_date'])); ?></div>
+                            </div>
+                            <div>
+                                <div style="font-size:14px;font-weight:600;color:#1B2A4A;"><?php echo htmlspecialchars($s['service_name']); ?></div>
+                                <div style="font-size:12px;color:#718096;">
+                                    <?php echo date('l', strtotime($s['service_date'])); ?>
+                                    <?php if(!empty($s['service_time'])): ?> · <?php echo date('h:i A', strtotime($s['service_time'])); ?><?php endif; ?>
+                                </div>
+                                <?php if(!empty($s['location'])): ?>
+                                <div style="font-size:12px;color:#718096;">📍 <?php echo htmlspecialchars($s['location']); ?></div>
+                                <?php endif; ?>
+                            </div>
                         </div>
-                        <?php if(!empty($s['location'])): ?>
-                        <div style="font-size:12px;color:#718096;"><?php echo cmcs_icon('map-pin'); ?> <?php echo htmlspecialchars($s['location']); ?></div>
-                        <?php endif; ?>
                     </div>
                 </div>
             </div>
@@ -107,14 +123,14 @@ if (!isset($user)) {
     </div>
 </div>
 
-<div class="card shadow-sm border-0 mb-4">
+<div class="card shadow-sm border-0 mb-4" style="border-radius:14px;">
     <div class="card-body p-4">
-        <h5 class="mb-3 icon-label" style="color:#1B2A4A;"><?php echo cmcs_icon('zap'); ?><span>Quick Actions</span></h5>
+        <h5 class="mb-3" style="color:#1B2A4A;">Quick Actions</h5>
         <div class="row g-3">
-            <div class="col-md-3"><a href="add_member.php" class="btn btn-outline-primary w-100"><?php echo cmcs_icon('users'); ?> Add Member</a></div>
-            <div class="col-md-3"><a href="services.php" class="btn btn-outline-warning w-100"><?php echo cmcs_icon('plus-circle'); ?> Add Service</a></div>
-            <div class="col-md-3"><a href="attendance.php" class="btn btn-outline-success w-100"><?php echo cmcs_icon('attendance'); ?> Mark Attendance</a></div>
-            <div class="col-md-3"><a href="fundraising.php" class="btn btn-outline-secondary w-100"><?php echo cmcs_icon('money'); ?> Add Contribution</a></div>
+            <div class="col-md-3"><a href="add_member.php" class="btn btn-outline-primary w-100">👥 Add Member</a></div>
+            <div class="col-md-3"><a href="services.php" class="btn btn-outline-warning w-100">➕ Add Service</a></div>
+            <div class="col-md-3"><a href="attendance.php" class="btn btn-outline-success w-100">📋 Mark Attendance</a></div>
+            <div class="col-md-3"><a href="fundraising.php" class="btn btn-outline-secondary w-100">💰 Add Contribution</a></div>
         </div>
     </div>
 </div>
@@ -132,7 +148,7 @@ $latest_ann = $conn->query("
 <div class="card shadow-sm border-0 mb-4" style="border-radius:14px;">
     <div class="card-body p-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="mb-0 icon-label" style="color:#1B2A4A;"><?php echo cmcs_icon('announcement'); ?><span>Latest Announcements</span></h5>
+            <h5 class="mb-0" style="color:#1B2A4A;">Latest Announcements</h5>
             <a href="announcements.php" class="btn btn-outline-warning btn-sm">View All →</a>
         </div>
         <?php if($latest_ann->num_rows > 0): ?>
@@ -140,8 +156,8 @@ $latest_ann = $conn->query("
             <div class="border-bottom pb-3 mb-3">
                 <div class="fw-bold" style="color:#1B2A4A;"><?php echo htmlspecialchars($ann['title']); ?></div>
                 <div class="text-muted" style="font-size:12px;">
-                    <?php echo cmcs_icon('calendar'); ?> <?php echo date('F d, Y', strtotime($ann['created_at'])); ?>
-                    · <?php echo cmcs_icon('user'); ?> <?php echo htmlspecialchars($ann['full_name']); ?>
+                    📅 <?php echo date('F d, Y', strtotime($ann['created_at'])); ?>
+                    · 👤 <?php echo htmlspecialchars($ann['full_name']); ?>
                 </div>
                 <div style="font-size:14px;margin-top:4px;color:#4A5568;">
                     <?php echo nl2br(htmlspecialchars(substr($ann['body'], 0, 120))); ?>
@@ -156,5 +172,7 @@ $latest_ann = $conn->query("
         <?php endif; ?>
     </div>
 </div>
+
+</div><!-- closes container-fluid -->
 
 <?php include 'footer.php'; ?>

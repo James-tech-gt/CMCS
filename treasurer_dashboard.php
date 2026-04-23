@@ -66,92 +66,92 @@ else $greeting = "Good evening";
 include 'header.php';
 ?>
 
+<!-- Greeting Banner -->
 <div class="row mb-4">
     <div class="col-12">
-        <div class="p-4 bg-light rounded shadow-sm">
-            <h1 class="display-5 mb-1">
-                <?php echo $greeting; ?>, <?php echo htmlspecialchars($_SESSION['username'] ?? 'user'); ?>
+        <div class="p-4 rounded shadow-sm" style="background:linear-gradient(135deg,#1B2A4A,#243860);">
+            <h1 class="display-5 mb-1" style="color:#ffffff;">
+                <?php echo $greeting; ?>, <?php echo htmlspecialchars($_SESSION['username'] ?? 'user'); ?> 👋
             </h1>
-            <p class="lead mb-0">Here is the church financial overview.</p>
+            <p class="lead mb-0" style="color:rgba(255,255,255,0.65);">Here is the church financial overview.</p>
         </div>
     </div>
 </div>
 
-<h5 class="mb-3 icon-label" style="color:#1B2A4A;"><?php echo cmcs_icon('calendar'); ?><span><?php echo date('F Y'); ?> Overview</span></h5>
+<!-- Monthly Overview -->
+<h5 class="mb-3" style="color:#1B2A4A;">📅 <?php echo date('F Y'); ?> Overview</h5>
 <div class="row g-3 mb-4">
 
     <div class="col-md-3">
-        <div class="card border-0 text-center p-3"
-             style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;"><?php echo cmcs_icon('bank'); ?></div>
-            <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">Tithes This Month</h6>
-            <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:24px;margin:0;">GHS <?php echo number_format($total_tithes_month, 2); ?></h3>
+        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
+            <div class="fs-2">🙏</div>
+            <h6 style="color:#C9A84C;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Tithes This Month</h6>
+            <h3 style="color:#ffffff;font-weight:700;margin-bottom:0;">GHS <?php echo number_format($total_tithes_month, 2); ?></h3>
             <small style="color:rgba(255,255,255,0.65);"><?php echo $tithe_payers_month; ?> members paid</small>
         </div>
     </div>
 
     <div class="col-md-3">
-        <div class="card border-0 text-center p-3"
-             style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;"><?php echo cmcs_icon('money'); ?></div>
-            <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">Contributions This Month</h6>
-            <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:28px;margin:0;"><?php echo $total_contributions; ?></h3>
+        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
+            <div class="fs-2">💰</div>
+            <h6 style="color:#C9A84C;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Contributions</h6>
+            <h3 style="color:#ffffff;font-weight:700;margin-bottom:0;"><?php echo $total_contributions; ?></h3>
             <small style="color:rgba(255,255,255,0.65);">total entries</small>
         </div>
     </div>
 
     <div class="col-md-3">
-        <div class="card border-0 text-center p-3"
-             style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;"><?php echo cmcs_icon('church'); ?></div>
-            <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">Service Finance This Month</h6>
-            <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:24px;margin:0;">GHS <?php echo number_format($total_service_finance, 2); ?></h3>
+        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
+            <div class="fs-2">⛪</div>
+            <h6 style="color:#C9A84C;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Service Finance</h6>
+            <h3 style="color:#ffffff;font-weight:700;margin-bottom:0;">GHS <?php echo number_format($total_service_finance, 2); ?></h3>
             <small style="color:rgba(255,255,255,0.65);">tithe + offering + special</small>
         </div>
     </div>
 
     <div class="col-md-3">
-        <div class="card border-0 text-center p-3"
-             style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;"><?php echo cmcs_icon('users'); ?></div>
-            <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">Total Members</h6>
-            <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:28px;margin:0;"><?php echo $total_members; ?></h3>
+        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
+            <div class="fs-2">👥</div>
+            <h6 style="color:#C9A84C;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Total Members</h6>
+            <h3 style="color:#ffffff;font-weight:700;margin-bottom:0;"><?php echo $total_members; ?></h3>
             <small style="color:rgba(255,255,255,0.65);">registered members</small>
         </div>
     </div>
 
 </div>
 
-<h5 class="mb-3 icon-label" style="color:#1B2A4A;"><?php echo cmcs_icon('chart'); ?><span>All Time Overview</span></h5>
+<!-- All Time Overview -->
+<h5 class="mb-3" style="color:#1B2A4A;">📊 All Time Overview</h5>
 <div class="row g-3 mb-4">
 
     <div class="col-md-6">
-        <div class="card border-0 text-center p-3"
-             style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;"><?php echo cmcs_icon('bank'); ?></div>
-            <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">Total Tithes Collected</h6>
-            <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:28px;margin:0;">GHS <?php echo number_format($total_tithes_all, 2); ?></h3>
+        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
+            <div class="fs-2">📈</div>
+            <h6 style="color:#C9A84C;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Total Tithes Collected</h6>
+            <h3 style="color:#ffffff;font-weight:700;margin-bottom:0;">GHS <?php echo number_format($total_tithes_all, 2); ?></h3>
+            <small style="color:rgba(255,255,255,0.65);">all time</small>
         </div>
     </div>
 
     <div class="col-md-6">
-        <div class="card border-0 text-center p-3"
-             style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;"><?php echo cmcs_icon('money'); ?></div>
-            <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">Total Fundraising Collected</h6>
-            <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:28px;margin:0;">GHS <?php echo number_format($total_contrib_amount, 2); ?></h3>
+        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
+            <div class="fs-2">🤝</div>
+            <h6 style="color:#C9A84C;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Total Fundraising Collected</h6>
+            <h3 style="color:#ffffff;font-weight:700;margin-bottom:0;">GHS <?php echo number_format($total_contrib_amount, 2); ?></h3>
+            <small style="color:rgba(255,255,255,0.65);">all time</small>
         </div>
     </div>
 
 </div>
 
+<!-- Recent Tables -->
 <div class="row g-4 mb-4">
 
     <div class="col-md-6">
         <div class="card shadow-sm border-0" style="border-radius:14px;">
             <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="mb-0 icon-label" style="color:#1B2A4A;"><?php echo cmcs_icon('bank'); ?><span>Recent Tithes</span></h5>
+                    <h5 class="mb-0" style="color:#1B2A4A;">Recent Tithes</h5>
                     <a href="tithes.php" class="btn btn-outline-warning btn-sm">View All →</a>
                 </div>
                 <?php if($recent_tithes->num_rows > 0): ?>
@@ -188,7 +188,7 @@ include 'header.php';
         <div class="card shadow-sm border-0" style="border-radius:14px;">
             <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="mb-0 icon-label" style="color:#1B2A4A;"><?php echo cmcs_icon('money'); ?><span>Recent Contributions</span></h5>
+                    <h5 class="mb-0" style="color:#1B2A4A;">Recent Contributions</h5>
                     <a href="fundraising.php" class="btn btn-outline-warning btn-sm">View All →</a>
                 </div>
                 <?php if($recent_contribs->num_rows > 0): ?>
@@ -223,30 +223,32 @@ include 'header.php';
 
 </div>
 
+<!-- Quick Actions -->
 <div class="card shadow-sm border-0 mb-4" style="border-radius:14px;">
     <div class="card-body p-4">
-        <h5 class="mb-3 icon-label" style="color:#1B2A4A;"><?php echo cmcs_icon('zap'); ?><span>Quick Actions</span></h5>
+        <h5 class="mb-3" style="color:#1B2A4A;">Quick Actions</h5>
         <div class="row g-3">
             <div class="col-md-3">
-                <a href="tithes.php" class="btn btn-outline-warning w-100"><?php echo cmcs_icon('bank'); ?> Record Tithe</a>
+                <a href="tithes.php" class="btn btn-outline-warning w-100">Record Tithe</a>
             </div>
             <div class="col-md-3">
-                <a href="fundraising.php" class="btn btn-outline-warning w-100"><?php echo cmcs_icon('money'); ?> Record Contribution</a>
+                <a href="fundraising.php" class="btn btn-outline-warning w-100">Record Contribution</a>
             </div>
             <div class="col-md-3">
-                <a href="service_finance.php" class="btn btn-outline-warning w-100"><?php echo cmcs_icon('church'); ?> Service Finance</a>
+                <a href="service_finance.php" class="btn btn-outline-warning w-100">Service Finance</a>
             </div>
             <div class="col-md-3">
-                <a href="tithe_report.php" class="btn btn-outline-warning w-100"><?php echo cmcs_icon('chart'); ?> Tithe Report</a>
+                <a href="tithe_report.php" class="btn btn-outline-warning w-100">Tithe Report</a>
             </div>
         </div>
     </div>
 </div>
 
+<!-- Upcoming Services -->
 <div class="card shadow-sm border-0 mb-4" style="border-radius:14px;">
     <div class="card-body p-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="mb-0 icon-label" style="color:#1B2A4A;"><?php echo cmcs_icon('church'); ?><span>Upcoming Services</span></h5>
+            <h5 class="mb-0" style="color:#1B2A4A;">Upcoming Services</h5>
             <a href="view_services.php" class="btn btn-outline-warning btn-sm">View All →</a>
         </div>
         <?php if($upcoming->num_rows > 0): ?>
@@ -275,7 +277,7 @@ include 'header.php';
                         </div>
                         <?php if(!empty($s['location'])): ?>
                         <div style="font-size:12px;color:#718096;">
-                            <?php echo cmcs_icon('map-pin'); ?> <?php echo htmlspecialchars($s['location']); ?>
+                            📍 <?php echo htmlspecialchars($s['location']); ?>
                         </div>
                         <?php endif; ?>
                     </div>
@@ -289,6 +291,7 @@ include 'header.php';
     </div>
 </div>
 
+<!-- Latest Announcements -->
 <?php
 $latest_ann = $conn->query("
     SELECT a.*, u.username as full_name
@@ -301,7 +304,7 @@ $latest_ann = $conn->query("
 <div class="card shadow-sm border-0 mb-4" style="border-radius:14px;">
     <div class="card-body p-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="mb-0 icon-label" style="color:#1B2A4A;"><?php echo cmcs_icon('announcement'); ?><span>Latest Announcements</span></h5>
+            <h5 class="mb-0" style="color:#1B2A4A;">Latest Announcements</h5>
             <a href="announcements.php" class="btn btn-outline-warning btn-sm">View All →</a>
         </div>
         <?php if($latest_ann->num_rows > 0): ?>
@@ -311,8 +314,8 @@ $latest_ann = $conn->query("
                     <?php echo htmlspecialchars($ann['title']); ?>
                 </div>
                 <div class="text-muted" style="font-size:12px;">
-                    <?php echo cmcs_icon('calendar'); ?> <?php echo date('F d, Y', strtotime($ann['created_at'])); ?>
-                    · <?php echo cmcs_icon('user'); ?> <?php echo htmlspecialchars($ann['full_name']); ?>
+                    📅 <?php echo date('F d, Y', strtotime($ann['created_at'])); ?>
+                    · 👤 <?php echo htmlspecialchars($ann['full_name']); ?>
                 </div>
                 <div style="font-size:14px;margin-top:4px;color:#4A5568;">
                     <?php echo nl2br(htmlspecialchars(substr($ann['body'], 0, 120))); ?>

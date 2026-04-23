@@ -1,7 +1,6 @@
 <?php
 require 'auth.php';
 include 'db.php';
-require_once 'icons.php';
 
 $error   = '';
 $success = '';
@@ -279,7 +278,7 @@ if(isset($_POST['scan']) && $member_id){
 <?php if($success): ?>
 <!-- Success State -->
 <div class="scan-card">
-    <div class="success-icon"><?php echo cmcs_icon('check-circle'); ?></div>
+    <div class="success-icon">✅</div>
     <div class="success-title">You're In!</div>
     <div class="success-service">
         Marked present for<br>
@@ -294,7 +293,7 @@ if(isset($_POST['scan']) && $member_id){
 <?php elseif($error): ?>
 <!-- Error State -->
 <div class="scan-card">
-    <div class="error-icon"><?php echo cmcs_icon('x-circle'); ?></div>
+    <div class="error-icon">❌</div>
     <div class="error-title">Could not mark attendance</div>
     <div class="error-msg"><?php echo $error; ?></div>
     <a href="scan.php" class="btn-back">Try Again</a>
@@ -303,10 +302,10 @@ if(isset($_POST['scan']) && $member_id){
 <?php else: ?>
 <!-- Scan Form -->
 <div class="scan-card">
-    <div class="church-icon"><?php echo cmcs_icon('church'); ?></div>
+    <div class="church-icon">⛪</div>
     <h1>Mark Attendance</h1>
     <p class="subtitle">Point your camera at the QR code</p>
-    <div class="user-info"><?php echo cmcs_icon('user'); ?> <?php echo htmlspecialchars($_SESSION['name']); ?></div>
+    
 
     <!-- Camera Scanner -->
     <div class="scanning-indicator">
@@ -324,7 +323,7 @@ if(isset($_POST['scan']) && $member_id){
                placeholder="Enter attendance token manually"
                required>
         <button type="submit" name="scan" class="btn-scan">
-            <?php echo cmcs_icon('check-circle'); ?> Mark Me Present
+            ✅ Mark Me Present
         </button>
     </form>
 
@@ -356,13 +355,9 @@ function onScanFailure(error){
 
 // Start camera scanner
 const html5QrCode = new Html5Qrcode("qr-reader");
-
-// Responsive QR box sizing
-const qrSize = window.innerWidth > 480 ? 250 : 180;
-
 const config = {
     fps: 10,
-    qrbox: { width: qrSize, height: qrSize },
+    qrbox: { width: 250, height: 250 },
     aspectRatio: 1.0
 };
 
@@ -375,7 +370,7 @@ html5QrCode.start(
     // Camera not available — hide scanner, show manual only
     document.getElementById('qr-reader').style.display = 'none';
     document.querySelector('.scanning-indicator').innerHTML =
-        '<?php echo addslashes(cmcs_icon('scan')); ?> Camera not available - please enter token manually';
+        '📱 Camera not available — please enter token manually';
 });
 </script>
 <?php endif; ?>

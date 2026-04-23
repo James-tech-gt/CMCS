@@ -82,7 +82,7 @@ include 'header.php';
                 <h1 class="display-5 text-primary mb-0">Attendance</h1>
                 <p class="lead mb-0">Mark attendance for a service.</p>
             </div>
-            <a href="attendance_report.php" class="btn btn-outline-primary"><?php echo cmcs_icon('chart'); ?> View Report</a>
+            <a href="attendance_report.php" class="btn btn-outline-primary">View Report</a>
         </div>
     </div>
 </div>
@@ -90,14 +90,14 @@ include 'header.php';
 <!-- Flash Message -->
 <?php if(isset($_SESSION['flash'])): ?>
 <div class="alert alert-success alert-dismissible">
-    <?php echo cmcs_icon('check-circle'); ?> <?php echo $_SESSION['flash']; unset($_SESSION['flash']); ?>
+    ✅ <?php echo $_SESSION['flash']; unset($_SESSION['flash']); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
 
 <?php if($error): ?>
 <div class="alert alert-danger alert-dismissible">
-    <?php echo cmcs_icon('x-circle'); ?> <?php echo $error; ?>
+    ❌ <?php echo $error; ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
@@ -132,7 +132,7 @@ include 'header.php';
             <!-- QR Scan Summary -->
             <div class="alert alert-info p-3 mb-3">
                 <div class="d-flex align-items-center gap-3">
-                    <div style="font-size:24px;"><?php echo cmcs_icon('scan'); ?></div>
+                    <div style="font-size:24px;">📱</div>
                     <div>
                         <strong><?php echo $qr_scanned_count; ?> member(s)</strong> already marked present via QR scan.
                         <br><small class="text-muted">Their status is locked — you can still update others below.</small>
@@ -146,9 +146,9 @@ include 'header.php';
             <!-- Quick Actions -->
             <div class="d-flex gap-2 mb-3">
                 <button type="button" class="btn btn-sm btn-outline-success"
-                        onclick="markAll('present')"><?php echo cmcs_icon('check-circle'); ?> Mark All Present</button>
+                        onclick="markAll('present')">Mark All Present</button>
                 <button type="button" class="btn btn-sm btn-outline-danger"
-                        onclick="markAll('absent')"><?php echo cmcs_icon('x-circle'); ?> Mark All Absent</button>
+                        onclick="markAll('absent')">Mark All Absent</button>
             </div>
 
             <!-- Search -->
@@ -186,7 +186,7 @@ include 'header.php';
                                 <input type="hidden"
                                        name="status[<?php echo $mid; ?>]"
                                        value="present">
-                                <span class="badge bg-success"><?php echo cmcs_icon('check-circle'); ?> Present (QR)</span>
+                                <span class="badge bg-success">Present (QR)</span>
                                 <?php else: ?>
                                 <!-- Not scanned — admin marks manually -->
                                 <div class="d-flex gap-2">
@@ -211,9 +211,9 @@ include 'header.php';
                             </td>
                             <td>
                                 <?php if($is_qr_present): ?>
-                                <span class="badge bg-info text-dark"><?php echo cmcs_icon('scan'); ?> QR Scan</span>
+                                <span class="badge bg-info text-dark">QR Scan</span>
                                 <?php elseif($already_scanned): ?>
-                                <span class="badge bg-secondary"><?php echo cmcs_icon('edit'); ?> Manual</span>
+                                <span class="badge bg-secondary">Manual</span>
                                 <?php else: ?>
                                 <span class="badge bg-light text-muted">Not marked</span>
                                 <?php endif; ?>
@@ -224,8 +224,7 @@ include 'header.php';
                 </table>
             </div>
 
-            <button type="submit" name="submit"
-                    class="btn btn-primary w-100 mt-3"><?php echo cmcs_icon('check-circle'); ?> Save Attendance</button>
+            <button type="submit" name="submit" class="btn btn-primary w-100 mt-3">Save Attendance</button>
 
             <?php else: ?>
             <p class="text-muted">No members found. Please add members first.</p>

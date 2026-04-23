@@ -63,7 +63,7 @@ include 'header.php';
                     <?php if($member): ?>
                         Member since <?php echo date('M Y', strtotime($member['date_joined'] ?? $member['created_at'])); ?>
                         <?php if(!empty($member['department'])): ?>
-                        &nbsp;|&nbsp; <?php echo cmcs_icon('dashboard'); ?> <?php echo htmlspecialchars($member['department']); ?>
+                        &nbsp;|&nbsp; 🏢 <?php echo htmlspecialchars($member['department']); ?>
                         <?php endif; ?>
                     <?php endif; ?>
                 </p>
@@ -73,11 +73,10 @@ include 'header.php';
 
 <div class="row g-3 mb-4">
     <div class="col-md-3">
-        <div class="card border-0 text-center p-3"
-             style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;"><?php echo cmcs_icon('attendance'); ?></div>
-            <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">My Attendance</h6>
-            <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:28px;margin:0;"><?php echo $my_attendance_count; ?></h3>
+        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
+            <div class="fs-2" style="color:#ffffff;">📋</div>
+            <h6 style="color:#C9A84C !important;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">My Attendance</h6>
+            <h2 style="color:#ffffff !important;font-weight:700;margin-bottom:0;"><?php echo $my_attendance_count; ?></h2>
             <small style="color:rgba(255,255,255,0.65);">services attended</small>
         </div>
     </div>
@@ -88,7 +87,7 @@ include 'header.php';
     <div class="col-md-4">
         <div class="card shadow-sm border-0 h-100">
             <div class="card-body p-4">
-                <h5 class="mb-3 icon-label"><?php echo cmcs_icon('church'); ?><span>Upcoming Services</span></h5>
+                <h5 class="mb-3">Upcoming Services</h5>
                 <?php if($upcoming_services && $upcoming_services->num_rows > 0): ?>
                 <?php while($s = $upcoming_services->fetch_assoc()): ?>
                 <div class="d-flex align-items-center gap-3 mb-3 p-2 bg-light rounded">
@@ -115,7 +114,6 @@ include 'header.php';
                 <?php endwhile; ?>
                 <?php else: ?>
                 <div class="text-center py-3">
-                    <div style="font-size:36px; opacity:0.3;"><?php echo cmcs_icon('church'); ?></div>
                     <p class="text-muted mt-2" style="font-size:13px;">No upcoming services.</p>
                 </div>
                 <?php endif; ?>
@@ -127,7 +125,7 @@ include 'header.php';
 
 <div class="card shadow-sm border-0 mb-4">
     <div class="card-body p-4">
-        <h5 class="mb-3 icon-label"><?php echo cmcs_icon('attendance'); ?><span>My Recent Attendance</span></h5>
+        <h5 class="mb-3">My Recent Attendance</h5>
         <?php if($recent_attendance_result->num_rows > 0): ?>
         <div class="table-responsive">
             <table class="table table-striped table-hover mb-0">
@@ -145,9 +143,9 @@ include 'header.php';
                         <td><?php echo date('M d, Y', strtotime($ra['service_date'])); ?></td>
                         <td>
                             <?php if($ra['status'] == 'present'): ?>
-                            <span class="badge bg-success"><?php echo cmcs_icon('check-circle'); ?> Present</span>
+                            <span class="badge bg-success">Present</span>
                             <?php else: ?>
-                            <span class="badge bg-danger"><?php echo cmcs_icon('x-circle'); ?> Absent</span>
+                            <span class="badge bg-danger">Absent</span>
                             <?php endif; ?>
                         </td>
                     </tr>
@@ -157,11 +155,8 @@ include 'header.php';
         </div>
         <?php else: ?>
         <div class="text-center py-4">
-            <div style="font-size:40px; opacity:0.3;"><?php echo cmcs_icon('attendance'); ?></div>
             <p class="text-muted mt-2">No attendance records yet.</p>
-            <a href="scan.php" class="btn btn-sm btn-outline-warning mt-1">
-                <?php echo cmcs_icon('camera'); ?> Scan QR to mark attendance →
-            </a>
+            <a href="scan.php" class="btn btn-sm btn-outline-warning mt-1">Scan QR to mark attendance →</a>
         </div>
         <?php endif; ?>
     </div>
@@ -169,17 +164,13 @@ include 'header.php';
 
 <div class="card shadow-sm border-0 mb-4">
     <div class="card-body p-4">
-        <h5 class="mb-3 icon-label"><?php echo cmcs_icon('zap'); ?><span>Quick Actions</span></h5>
+        <h5 class="mb-3">Quick Actions</h5>
         <div class="row g-3">
             <div class="col-md-6">
-                <a href="scan.php" class="btn btn-outline-warning w-100">
-                    <?php echo cmcs_icon('camera'); ?> Scan QR Attendance
-                </a>
+                <a href="scan.php" class="btn btn-outline-warning w-100">Scan QR Attendance</a>
             </div>
             <div class="col-md-6">
-                <a href="profile.php" class="btn btn-outline-warning w-100">
-                    <?php echo cmcs_icon('user'); ?> My Profile
-                </a>
+                <a href="profile.php" class="btn btn-outline-warning w-100">My Profile</a>
             </div>
         </div>
     </div>
@@ -198,7 +189,7 @@ $latest_ann = $conn->query("
 <div class="card shadow-sm border-0 mb-4">
     <div class="card-body p-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="mb-0 icon-label"><?php echo cmcs_icon('announcement'); ?><span>Latest Announcements</span></h5>
+            <h5 class="mb-0">Latest Announcements</h5>
             <a href="announcements.php" class="btn btn-outline-warning btn-sm">View All →</a>
         </div>
         <?php if($latest_ann && $latest_ann->num_rows > 0): ?>
@@ -206,8 +197,8 @@ $latest_ann = $conn->query("
             <div class="border-bottom pb-3 mb-3">
                 <div class="fw-bold"><?php echo htmlspecialchars($ann['title']); ?></div>
                 <div class="text-muted" style="font-size:12px;">
-                    <?php echo cmcs_icon('calendar'); ?> <?php echo date('F d, Y', strtotime($ann['created_at'])); ?>
-                    · <?php echo cmcs_icon('user'); ?> <?php echo htmlspecialchars($ann['full_name']); ?>
+                    📅 <?php echo date('F d, Y', strtotime($ann['created_at'])); ?>
+                    · 👤 <?php echo htmlspecialchars($ann['full_name']); ?>
                 </div>
                 <div style="font-size:14px;margin-top:4px;">
                     <?php echo nl2br(htmlspecialchars(substr($ann['body'], 0, 120))); ?>

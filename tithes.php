@@ -112,10 +112,10 @@ include 'header.php';
     <div class="col-12">
         <div class="p-4 bg-light rounded shadow-sm d-flex justify-content-between align-items-center">
             <div>
-                <h1 class="display-5 mb-0 icon-label"><?php echo cmcs_icon('bank'); ?><span>Tithes</span></h1>
+                <h1 class="display-5 mb-0">Tithes</h1>
                 <p class="lead mb-0">Record and manage member tithe payments.</p>
             </div>
-            <a href="tithe_report.php" class="btn btn-outline-warning"><?php echo cmcs_icon('chart'); ?> View Report</a>
+            <a href="tithe_report.php" class="btn btn-outline-warning"> View Report</a>
         </div>
     </div>
 </div>
@@ -123,14 +123,14 @@ include 'header.php';
 <!-- Flash -->
 <?php if(isset($_SESSION['flash'])): ?>
 <div class="alert alert-success alert-dismissible mb-4">
-    <?php echo cmcs_icon('check-circle'); ?> <?php echo htmlspecialchars($_SESSION['flash']); unset($_SESSION['flash']); ?>
+    ✅ <?php echo htmlspecialchars($_SESSION['flash']); unset($_SESSION['flash']); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
 
 <?php if($error): ?>
 <div class="alert alert-danger alert-dismissible mb-4">
-    <?php echo cmcs_icon('x-circle'); ?> <?php echo htmlspecialchars($error); ?>
+    ❌ <?php echo htmlspecialchars($error); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
@@ -142,7 +142,7 @@ include 'header.php';
         <div class="card shadow-sm border-0 text-center p-3"
              style="border-radius:14px;
                     background:linear-gradient(135deg,#1B2A4A,#243860);">
-            <div class="fs-2" style="color:#ffffff;"><?php echo cmcs_icon('bank'); ?></div>
+            <div class="fs-2" style="color:#ffffff;">🏦</div>
             <h6 style="color:#ffffff !important;font-weight:600;margin-bottom:4px;">
                 Total Collected
             </h6>
@@ -156,7 +156,7 @@ include 'header.php';
         <div class="card shadow-sm border-0 text-center p-3"
              style="border-radius:14px;
                     background:linear-gradient(135deg,#C9A84C,#B8962E);">
-            <div class="fs-2" style="color:#ffffff;"><?php echo cmcs_icon('calendar'); ?></div>
+            <div class="fs-2" style="color:#ffffff;">📅</div>
             <h6 style="color:#ffffff !important;font-weight:600;margin-bottom:4px;">
                 This Month
             </h6>
@@ -170,7 +170,7 @@ include 'header.php';
         <div class="card shadow-sm border-0 text-center p-3"
              style="border-radius:14px;
                     background:linear-gradient(135deg,#1B2A4A,#243860);">
-            <div class="fs-2" style="color:#ffffff;"><?php echo cmcs_icon('users'); ?></div>
+            <div class="fs-2" style="color:#ffffff;">👥</div>
             <h6 style="color:#ffffff !important;font-weight:600;margin-bottom:4px;">
                 Members Paid This Month
             </h6>
@@ -209,8 +209,8 @@ include 'header.php';
                                     width:100%;max-height:200px;overflow-y:auto;
                                     box-shadow:0 4px 12px rgba(0,0,0,0.15);">
                         </div>
-                        <div id="memberSelected" style="display:none;font-size:13px;" class="mt-1">
-                            <?php echo cmcs_icon('check-circle'); ?> <span id="memberSelectedName"></span>
+                        <div id="memberSelected" style="display:none;font-size:13px;" class="text-success mt-1">
+                            ✅ <span id="memberSelectedName"></span>
                             <a href="#" onclick="clearMember(event)"
                                class="ms-2 text-danger" style="font-size:12px;">Change</a>
                         </div>
@@ -272,7 +272,7 @@ include 'header.php';
 
                     <button type="submit" name="add_tithe"
                             class="btn btn-warning w-100" style="font-weight:600;">
-                        <?php echo cmcs_icon('plus-circle'); ?> Record Tithe
+                         Record Tithe
                     </button>
                 </form>
             </div>
@@ -325,9 +325,9 @@ include 'header.php';
                                     <td>
                                         <?php
                                         $icons = [
-                                            'cash'         => cmcs_icon('money') . ' Cash',
-                                            'mobile_money' => cmcs_icon('scan') . ' Mobile Money',
-                                            'cheque'       => cmcs_icon('bank') . ' Cheque',
+                                            'cash'         => '💵 Cash',
+                                            'mobile_money' => '📱 Mobile Money',
+                                            'cheque'       => '🏦 Cheque',
                                         ];
                                         echo $icons[$tithe['payment_method']]
                                              ?? htmlspecialchars($tithe['payment_method']);
@@ -342,7 +342,7 @@ include 'header.php';
                                                    value="<?php echo $tithe['id']; ?>">
                                             <button type="submit" name="delete_tithe"
                                                     class="btn btn-danger btn-sm">
-                                                <?php echo cmcs_icon('delete'); ?> Delete
+                                                 Delete
                                             </button>
                                         </form>
                                     </td>

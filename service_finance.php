@@ -117,11 +117,11 @@ include 'header.php';
     <div class="col-12">
         <div class="p-4 bg-light rounded shadow-sm d-flex justify-content-between align-items-center">
             <div>
-                <h1 class="display-5 mb-0 icon-label"><?php echo cmcs_icon('church'); ?><span>Service Finance</span></h1>
+                <h1 class="display-5 mb-0">Service Finance</h1>
                 <p class="lead mb-0">Record financial collections for each service.</p>
             </div>
             <a href="service_finance_report.php" class="btn btn-outline-warning">
-                <?php echo cmcs_icon('chart'); ?> View Full Report
+                View Full Report
             </a>
         </div>
     </div>
@@ -130,14 +130,14 @@ include 'header.php';
 <!-- Flash -->
 <?php if(isset($_SESSION['flash'])): ?>
 <div class="alert alert-success alert-dismissible mb-4">
-    <?php echo cmcs_icon('check-circle'); ?> <?php echo htmlspecialchars($_SESSION['flash']); unset($_SESSION['flash']); ?>
+    ✅ <?php echo htmlspecialchars($_SESSION['flash']); unset($_SESSION['flash']); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
 
 <?php if($error): ?>
 <div class="alert alert-danger alert-dismissible mb-4">
-    <?php echo cmcs_icon('x-circle'); ?> <?php echo htmlspecialchars($error); ?>
+    ❌ <?php echo htmlspecialchars($error); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
@@ -148,7 +148,7 @@ include 'header.php';
     <div class="col-md-3">
         <div class="card shadow-sm border-0 text-center p-3"
              style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
-            <div class="fs-2" style="color:#fff;"><?php echo cmcs_icon('money'); ?></div>
+            <div class="fs-2" style="color:#fff;">💰</div>
             <h6 style="color:#fff !important;font-weight:600;margin-bottom:4px;">
                 Grand Total
             </h6>
@@ -161,7 +161,7 @@ include 'header.php';
     <div class="col-md-3">
         <div class="card shadow-sm border-0 text-center p-3"
              style="border-radius:14px;background:linear-gradient(135deg,#C9A84C,#B8962E);">
-            <div class="fs-2" style="color:#fff;"><?php echo cmcs_icon('bank'); ?></div>
+            <div class="fs-2" style="color:#fff;">🏦</div>
             <h6 style="color:#fff !important;font-weight:600;margin-bottom:4px;">
                 Total Tithe
             </h6>
@@ -174,7 +174,7 @@ include 'header.php';
     <div class="col-md-3">
         <div class="card shadow-sm border-0 text-center p-3"
              style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
-            <div class="fs-2" style="color:#fff;"><?php echo cmcs_icon('gift'); ?></div>
+            <div class="fs-2" style="color:#fff;">🎁</div>
             <h6 style="color:#fff !important;font-weight:600;margin-bottom:4px;">
                 Total Offering
             </h6>
@@ -187,7 +187,7 @@ include 'header.php';
     <div class="col-md-3">
         <div class="card shadow-sm border-0 text-center p-3"
              style="border-radius:14px;background:linear-gradient(135deg,#C9A84C,#B8962E);">
-            <div class="fs-2" style="color:#fff;"><?php echo cmcs_icon('sparkles'); ?></div>
+            <div class="fs-2" style="color:#fff;">✨</div>
             <h6 style="color:#fff !important;font-weight:600;margin-bottom:4px;">
                 Total Special Seed
             </h6>
@@ -265,13 +265,13 @@ include 'header.php';
                     <!-- Live Total -->
                     <div class="p-3 mb-3 rounded"
                          style="background:#F0F4FF;border-left:3px solid #1B2A4A;font-size:14px;">
-                        <?php echo cmcs_icon('money'); ?> Session Total: GHS
+                        Session Total: GHS
                         <strong id="liveTotal">0.00</strong>
                     </div>
 
                     <button type="submit" name="submit"
                             class="btn btn-warning w-100" style="font-weight:600;">
-                        <?php echo cmcs_icon('check-circle'); ?> Save Finance
+                        Save Finance
                     </button>
 
                 </form>

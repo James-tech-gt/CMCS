@@ -71,7 +71,7 @@ include 'header.php';
     <div class="col-12">
         <div class="p-4 bg-light rounded shadow-sm d-flex justify-content-between align-items-center">
             <div>
-                <h1 class="display-5 mb-0 icon-label"><?php echo cmcs_icon('church'); ?><span>Services</span></h1>
+                <h1 class="display-5 mb-0">⛪ Services</h1>
                 <p class="lead mb-0">Manage church services and schedules.</p>
             </div>
         </div>
@@ -81,49 +81,49 @@ include 'header.php';
 <!-- Flash -->
 <?php if(isset($_SESSION['flash'])): ?>
 <div class="alert alert-success alert-dismissible mb-4">
-    <?php echo cmcs_icon('check-circle'); ?> <?php echo htmlspecialchars($_SESSION['flash']); unset($_SESSION['flash']); ?>
+    ✅ <?php echo htmlspecialchars($_SESSION['flash']); unset($_SESSION['flash']); ?>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
 <?php endif; ?>
 
 <?php if($error): ?>
 <div class="alert alert-danger mb-4">
-    <?php echo cmcs_icon('x-circle'); ?> <?php echo htmlspecialchars($error); ?>
+    ❌ <?php echo htmlspecialchars($error); ?>
 </div>
 <?php endif; ?>
 
 <!-- Stats Row -->
 <div class="row g-3 mb-4">
     <div class="col-md-3">
-        <div class="card border-0 text-center p-3"
-             style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;"><?php echo cmcs_icon('church'); ?></div>
-            <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">Total Services</h6>
-            <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:28px;margin:0;"><?php echo $total_services; ?></h3>
+        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
+            <div class="fs-2" style="color:#ffffff;">⛪</div>
+            <h6 style="color:#C9A84C !important;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Total Services</h6>
+            <h3 style="color:#ffffff !important;font-weight:700;margin-bottom:0;"><?php echo $total_services; ?></h3>
+            <small style="color:rgba(255,255,255,0.65);">recorded services</small>
         </div>
     </div>
     <div class="col-md-3">
-        <div class="card border-0 text-center p-3"
-             style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;"><?php echo cmcs_icon('sunrise'); ?></div>
-            <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">Sunday Services</h6>
-            <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:28px;margin:0;"><?php echo $total_sunday; ?></h3>
+        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#2E7D5E,#1F5C44);">
+            <div class="fs-2" style="color:#ffffff;">🌅</div>
+            <h6 style="color:#ffffff !important;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Sunday Services</h6>
+            <h3 style="color:#ffffff !important;font-weight:700;margin-bottom:0;"><?php echo $total_sunday; ?></h3>
+            <small style="color:rgba(255,255,255,0.65);">this month</small>
         </div>
     </div>
     <div class="col-md-3">
-        <div class="card border-0 text-center p-3"
-             style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;"><?php echo cmcs_icon('book-open'); ?></div>
-            <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">Midweek Services</h6>
-            <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:28px;margin:0;"><?php echo $total_midweek; ?></h3>
+        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#C9A84C,#B8962E);">
+            <div class="fs-2" style="color:#1B2A4A;">📖</div>
+            <h6 style="color:#1B2A4A !important;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Midweek Services</h6>
+            <h3 style="color:#1B2A4A !important;font-weight:700;margin-bottom:0;"><?php echo $total_midweek; ?></h3>
+            <small style="color:rgba(27,42,74,0.7);">weekly meetings</small>
         </div>
     </div>
     <div class="col-md-3">
-        <div class="card border-0 text-center p-3"
-             style="background:linear-gradient(135deg,#1B2A4A,#243860);border:2px solid #C9A84C !important;border-radius:14px;">
-            <div style="font-size:2rem;"><?php echo cmcs_icon('sparkles'); ?></div>
-            <h6 style="color:#C9A84C;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin:6px 0 4px;">Special Services</h6>
-            <h3 style="color:#ffffff;font-family:'Poppins',sans-serif;font-weight:700;font-size:28px;margin:0;"><?php echo $total_special; ?></h3>
+        <div class="card shadow-sm border-0 text-center p-3" style="border-radius:14px;background:linear-gradient(135deg,#1B2A4A,#243860);">
+            <div class="fs-2" style="color:#ffffff;">✨</div>
+            <h6 style="color:#C9A84C !important;font-weight:600;margin-bottom:4px;text-transform:uppercase;font-size:12px;">Special Services</h6>
+            <h3 style="color:#ffffff !important;font-weight:700;margin-bottom:0;"><?php echo $total_special; ?></h3>
+            <small style="color:rgba(255,255,255,0.65);">special events</small>
         </div>
     </div>
 </div>
@@ -148,9 +148,9 @@ include 'header.php';
                     <div class="mb-3">
                         <label class="form-label">Service Type <span style="color:#C0392B;">*</span></label>
                         <select name="service_type" class="form-select" required>
-                            <option value="Sunday">Sunday</option>
-                            <option value="Midweek">Midweek</option>
-                            <option value="Special">Special</option>
+                            <option value="Sunday">🌅 Sunday</option>
+                            <option value="Midweek">📖 Midweek</option>
+                            <option value="Special">✨ Special</option>
                         </select>
                     </div>
                     <div class="mb-3">
@@ -173,7 +173,7 @@ include 'header.php';
                     </div>
                     <button type="submit" name="add_service"
                             class="btn btn-warning w-100" style="font-weight:600;">
-                        <?php echo cmcs_icon('plus-circle'); ?> Add Service
+                        ➕ Add Service
                     </button>
                 </form>
             </div>
@@ -191,10 +191,10 @@ include 'header.php';
                 </h6>
                 <div class="mb-3">
                     <input type="text" id="serviceSearch" class="form-control"
-                           placeholder="Search by name, type, location...">
+                           placeholder="🔎 Search by name, type, location...">
                 </div>
                 <div id="notFoundMsg" class="alert alert-warning" style="display:none;">
-                    No services found matching your search.
+                    😕 No services found matching your search.
                 </div>
                 <div class="table-responsive">
                     <table class="table table-striped table-bordered table-hover" id="serviceTable">
@@ -224,11 +224,11 @@ include 'header.php';
                                         <?php
                                         $type = $s['service_type'];
                                         if($type == 'Sunday')
-                                            echo '<span class="badge" style="background:#2E7D5E;color:#fff;">' . cmcs_icon('sunrise') . ' Sunday</span>';
+                                            echo '<span class="badge" style="background:#2E7D5E;color:#fff;">🌅 Sunday</span>';
                                         elseif($type == 'Midweek')
-                                            echo '<span class="badge" style="background:#C9A84C;color:#1B2A4A;">' . cmcs_icon('book-open') . ' Midweek</span>';
+                                            echo '<span class="badge" style="background:#C9A84C;color:#1B2A4A;">📖 Midweek</span>';
                                         else
-                                            echo '<span class="badge" style="background:#1B2A4A;color:#C9A84C;">' . cmcs_icon('sparkles') . ' Special</span>';
+                                            echo '<span class="badge" style="background:#1B2A4A;color:#C9A84C;">✨ Special</span>';
                                         ?>
                                     </td>
                                     <td><?php echo date('M d, Y', strtotime($s['service_date'])); ?></td>
@@ -246,7 +246,7 @@ include 'header.php';
                                                    value="<?php echo $s['id']; ?>">
                                             <button type="submit" name="delete_service"
                                                     class="btn btn-danger btn-sm">
-                                                <?php echo cmcs_icon('delete'); ?> Delete
+                                                🗑 Delete
                                             </button>
                                         </form>
                                     </td>
